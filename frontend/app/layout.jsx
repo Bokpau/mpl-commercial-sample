@@ -1,8 +1,8 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'MPL Commercial Sample — Scoped Data, Stats Producer & Replay Studio',
-  description: 'Sample commercial platform proving region-scoped data, One-Folder Stats Producer, and gated Replay Studio.'
+  title: 'MLBB Per-Second Data Service — Sample',
+  description: 'Sample of a licensed per-second MLBB data service: live overlays, post-game metrics, replay studio, raw export.'
 };
 
 export default function RootLayout({ children }) {

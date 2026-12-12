@@ -13,12 +13,72 @@
     "duration_sec": 912,
     "mvp_raw": "ECHO KarlTzy",
     "players": [
-      { "ign_raw": "ECHO KarlTzy", "team_raw": "Echo", "role": "JGL", "hero": "Joy", "kills": 7, "deaths": 1, "assists": 6, "gold": 12450, "kp_pct": 81.3 },
-      { "ign_raw": "TLPH.Sanji", "team_raw": "Echo", "role": "MID", "hero": "Pharsa", "kills": 3, "deaths": 2, "assists": 10, "gold": 10200, "kp_pct": 81.3 },
-      { "ign_raw": "Bennyqt", "team_raw": "Echo", "role": "GOLD", "hero": "Harith", "kills": 6, "deaths": 1, "assists": 5, "gold": 13600, "kp_pct": 68.8 },
-      { "ign_raw": "FNOP.K1NGKONG", "team_raw": "Fnatic ONIC PH", "role": "JGL", "hero": "Suyou", "kills": 3, "deaths": 4, "assists": 3, "gold": 10800, "kp_pct": 75.0 },
-      { "ign_raw": "FNOP.Kelra", "team_raw": "Fnatic ONIC PH", "role": "GOLD", "hero": "Granger", "kills": 4, "deaths": 3, "assists": 2, "gold": 11900, "kp_pct": 75.0 },
-      { "ign_raw": "ONIC.SuperFrince", "team_raw": "Fnatic ONIC PH", "role": "MID", "hero": "Yve", "kills": 1, "deaths": 3, "assists": 5, "gold": 9100, "kp_pct": 75.0 }
+      {
+        "ign_raw": "ECHO KarlTzy",
+        "team_raw": "Echo",
+        "role": "JGL",
+        "hero": "Joy",
+        "kills": 7,
+        "deaths": 1,
+        "assists": 6,
+        "gold": 12450,
+        "kp_pct": 81.3
+      },
+      {
+        "ign_raw": "TLPH.Sanji",
+        "team_raw": "Echo",
+        "role": "MID",
+        "hero": "Pharsa",
+        "kills": 3,
+        "deaths": 2,
+        "assists": 10,
+        "gold": 10200,
+        "kp_pct": 81.3
+      },
+      {
+        "ign_raw": "Bennyqt",
+        "team_raw": "Echo",
+        "role": "GOLD",
+        "hero": "Harith",
+        "kills": 6,
+        "deaths": 1,
+        "assists": 5,
+        "gold": 13600,
+        "kp_pct": 68.8
+      },
+      {
+        "ign_raw": "FNOP.K1NGKONG",
+        "team_raw": "Fnatic ONIC PH",
+        "role": "JGL",
+        "hero": "Suyou",
+        "kills": 3,
+        "deaths": 4,
+        "assists": 3,
+        "gold": 10800,
+        "kp_pct": 75
+      },
+      {
+        "ign_raw": "FNOP.Kelra",
+        "team_raw": "Fnatic ONIC PH",
+        "role": "GOLD",
+        "hero": "Granger",
+        "kills": 4,
+        "deaths": 3,
+        "assists": 2,
+        "gold": 11900,
+        "kp_pct": 75
+      },
+      {
+        "ign_raw": "ONIC.SuperFrince",
+        "team_raw": "Fnatic ONIC PH",
+        "role": "MID",
+        "hero": "Yve",
+        "kills": 1,
+        "deaths": 3,
+        "assists": 5,
+        "gold": 9100,
+        "kp_pct": 75
+      }
     ]
   },
   {
@@ -35,12 +95,72 @@
     "duration_sec": 1140,
     "mvp_raw": "Kelra",
     "players": [
-      { "ign_raw": "K1NGKONG", "team_raw": "ONIC", "role": "JGL", "hero": "Hayabusa", "kills": 6, "deaths": 2, "assists": 7, "gold": 14100, "kp_pct": 76.5 },
-      { "ign_raw": "Kelra", "team_raw": "ONIC", "role": "GOLD", "hero": "Beatrix", "kills": 8, "deaths": 1, "assists": 5, "gold": 15800, "kp_pct": 76.5 },
-      { "ign_raw": "Super Frince", "team_raw": "ONIC", "role": "MID", "hero": "Zhuxin", "kills": 2, "deaths": 2, "assists": 11, "gold": 11300, "kp_pct": 76.5 },
-      { "ign_raw": "KarlTzy", "team_raw": "Team Liquid PH", "role": "JGL", "hero": "Fredrinn", "kills": 2, "deaths": 5, "assists": 6, "gold": 11050, "kp_pct": 80.0 },
-      { "ign_raw": "Sanji", "team_raw": "Team Liquid PH", "role": "MID", "hero": "Valentina", "kills": 3, "deaths": 4, "assists": 5, "gold": 10700, "kp_pct": 80.0 },
-      { "ign_raw": "TLPH.Bennyqt", "team_raw": "Team Liquid PH", "role": "GOLD", "hero": "Bruno", "kills": 4, "deaths": 3, "assists": 3, "gold": 13400, "kp_pct": 70.0 }
+      {
+        "ign_raw": "K1NGKONG",
+        "team_raw": "ONIC",
+        "role": "JGL",
+        "hero": "Hayabusa",
+        "kills": 6,
+        "deaths": 2,
+        "assists": 7,
+        "gold": 14100,
+        "kp_pct": 76.5
+      },
+      {
+        "ign_raw": "Kelra",
+        "team_raw": "ONIC",
+        "role": "GOLD",
+        "hero": "Beatrix",
+        "kills": 8,
+        "deaths": 1,
+        "assists": 5,
+        "gold": 15800,
+        "kp_pct": 76.5
+      },
+      {
+        "ign_raw": "Super Frince",
+        "team_raw": "ONIC",
+        "role": "MID",
+        "hero": "Zhuxin",
+        "kills": 2,
+        "deaths": 2,
+        "assists": 11,
+        "gold": 11300,
+        "kp_pct": 76.5
+      },
+      {
+        "ign_raw": "KarlTzy",
+        "team_raw": "Team Liquid PH",
+        "role": "JGL",
+        "hero": "Fredrinn",
+        "kills": 2,
+        "deaths": 5,
+        "assists": 6,
+        "gold": 11050,
+        "kp_pct": 80
+      },
+      {
+        "ign_raw": "Sanji",
+        "team_raw": "Team Liquid PH",
+        "role": "MID",
+        "hero": "Valentina",
+        "kills": 3,
+        "deaths": 4,
+        "assists": 5,
+        "gold": 10700,
+        "kp_pct": 80
+      },
+      {
+        "ign_raw": "TLPH.Bennyqt",
+        "team_raw": "Team Liquid PH",
+        "role": "GOLD",
+        "hero": "Bruno",
+        "kills": 4,
+        "deaths": 3,
+        "assists": 3,
+        "gold": 13400,
+        "kp_pct": 70
+      }
     ]
   },
   {
@@ -57,12 +177,72 @@
     "duration_sec": 1005,
     "mvp_raw": "Sanji",
     "players": [
-      { "ign_raw": "KarlTzy", "team_raw": "TLPH", "role": "JGL", "hero": "Lancelot", "kills": 6, "deaths": 2, "assists": 8, "gold": 13500, "kp_pct": 82.4 },
-      { "ign_raw": "Sanji", "team_raw": "TLPH", "role": "MID", "hero": "Luo Yi", "kills": 5, "deaths": 0, "assists": 11, "gold": 11600, "kp_pct": 94.1 },
-      { "ign_raw": "Bennyqt", "team_raw": "TLPH", "role": "GOLD", "hero": "Moskov", "kills": 5, "deaths": 2, "assists": 6, "gold": 14400, "kp_pct": 64.7 },
-      { "ign_raw": "ONIC K1NGKONG", "team_raw": "ONIC Philippines", "role": "JGL", "hero": "Fanny", "kills": 4, "deaths": 4, "assists": 3, "gold": 11500, "kp_pct": 77.8 },
-      { "ign_raw": "ONIC Kelra", "team_raw": "ONIC Philippines", "role": "GOLD", "hero": "Claude", "kills": 3, "deaths": 3, "assists": 4, "gold": 12800, "kp_pct": 77.8 },
-      { "ign_raw": "Super Frince", "team_raw": "ONIC Philippines", "role": "MID", "hero": "Vexana", "kills": 2, "deaths": 4, "assists": 5, "gold": 9800, "kp_pct": 77.8 }
+      {
+        "ign_raw": "KarlTzy",
+        "team_raw": "TLPH",
+        "role": "JGL",
+        "hero": "Lancelot",
+        "kills": 6,
+        "deaths": 2,
+        "assists": 8,
+        "gold": 13500,
+        "kp_pct": 82.4
+      },
+      {
+        "ign_raw": "Sanji",
+        "team_raw": "TLPH",
+        "role": "MID",
+        "hero": "Luo Yi",
+        "kills": 5,
+        "deaths": 0,
+        "assists": 11,
+        "gold": 11600,
+        "kp_pct": 94.1
+      },
+      {
+        "ign_raw": "Bennyqt",
+        "team_raw": "TLPH",
+        "role": "GOLD",
+        "hero": "Moskov",
+        "kills": 5,
+        "deaths": 2,
+        "assists": 6,
+        "gold": 14400,
+        "kp_pct": 64.7
+      },
+      {
+        "ign_raw": "ONIC K1NGKONG",
+        "team_raw": "ONIC Philippines",
+        "role": "JGL",
+        "hero": "Fanny",
+        "kills": 4,
+        "deaths": 4,
+        "assists": 3,
+        "gold": 11500,
+        "kp_pct": 77.8
+      },
+      {
+        "ign_raw": "ONIC Kelra",
+        "team_raw": "ONIC Philippines",
+        "role": "GOLD",
+        "hero": "Claude",
+        "kills": 3,
+        "deaths": 3,
+        "assists": 4,
+        "gold": 12800,
+        "kp_pct": 77.8
+      },
+      {
+        "ign_raw": "Super Frince",
+        "team_raw": "ONIC Philippines",
+        "role": "MID",
+        "hero": "Vexana",
+        "kills": 2,
+        "deaths": 4,
+        "assists": 5,
+        "gold": 9800,
+        "kp_pct": 77.8
+      }
     ]
   },
   {
@@ -79,9 +259,39 @@
     "duration_sec": 864,
     "mvp_raw": "RORA.Demonkite",
     "players": [
-      { "ign_raw": "RORA.Demonkite", "team_raw": "Aurora Gaming", "role": "JGL", "hero": "Alpha", "kills": 8, "deaths": 1, "assists": 5, "gold": 12900, "kp_pct": 86.7 },
-      { "ign_raw": "RORA.Domengkite", "team_raw": "Aurora Gaming", "role": "GOLD", "hero": "Granger", "kills": 5, "deaths": 1, "assists": 6, "gold": 13100, "kp_pct": 73.3 },
-      { "ign_raw": "OMG.Ch4knu", "team_raw": "Smart Omega", "role": "ROAM", "hero": "Khufra", "kills": 0, "deaths": 4, "assists": 5, "gold": 7200, "kp_pct": 83.3 }
+      {
+        "ign_raw": "RORA.Demonkite",
+        "team_raw": "Aurora Gaming",
+        "role": "JGL",
+        "hero": "Alpha",
+        "kills": 8,
+        "deaths": 1,
+        "assists": 5,
+        "gold": 12900,
+        "kp_pct": 86.7
+      },
+      {
+        "ign_raw": "RORA.Domengkite",
+        "team_raw": "Aurora Gaming",
+        "role": "GOLD",
+        "hero": "Granger",
+        "kills": 5,
+        "deaths": 1,
+        "assists": 6,
+        "gold": 13100,
+        "kp_pct": 73.3
+      },
+      {
+        "ign_raw": "OMG.Ch4knu",
+        "team_raw": "Smart Omega",
+        "role": "ROAM",
+        "hero": "Khufra",
+        "kills": 0,
+        "deaths": 4,
+        "assists": 5,
+        "gold": 7200,
+        "kp_pct": 83.3
+      }
     ]
   },
   {
@@ -98,9 +308,39 @@
     "duration_sec": 1020,
     "mvp_raw": "Domengkite",
     "players": [
-      { "ign_raw": "Demonkite", "team_raw": "RORA", "role": "JGL", "hero": "Suyou", "kills": 5, "deaths": 2, "assists": 8, "gold": 13300, "kp_pct": 81.3 },
-      { "ign_raw": "Domengkite", "team_raw": "RORA", "role": "GOLD", "hero": "Harith", "kills": 7, "deaths": 1, "assists": 5, "gold": 14600, "kp_pct": 75.0 },
-      { "ign_raw": "Ch4knu", "team_raw": "OMG", "role": "ROAM", "hero": "Tigreal", "kills": 1, "deaths": 5, "assists": 6, "gold": 7900, "kp_pct": 77.8 }
+      {
+        "ign_raw": "Demonkite",
+        "team_raw": "RORA",
+        "role": "JGL",
+        "hero": "Suyou",
+        "kills": 5,
+        "deaths": 2,
+        "assists": 8,
+        "gold": 13300,
+        "kp_pct": 81.3
+      },
+      {
+        "ign_raw": "Domengkite",
+        "team_raw": "RORA",
+        "role": "GOLD",
+        "hero": "Harith",
+        "kills": 7,
+        "deaths": 1,
+        "assists": 5,
+        "gold": 14600,
+        "kp_pct": 75
+      },
+      {
+        "ign_raw": "Ch4knu",
+        "team_raw": "OMG",
+        "role": "ROAM",
+        "hero": "Tigreal",
+        "kills": 1,
+        "deaths": 5,
+        "assists": 6,
+        "gold": 7900,
+        "kp_pct": 77.8
+      }
     ]
   },
   {
@@ -117,11 +357,61 @@
     "duration_sec": 945,
     "mvp_raw": "KarlTzy",
     "players": [
-      { "ign_raw": "KarlTzy", "team_raw": "Team Liquid PH", "role": "JGL", "hero": "Joy", "kills": 6, "deaths": 1, "assists": 7, "gold": 13200, "kp_pct": 81.3 },
-      { "ign_raw": "Sanji", "team_raw": "Team Liquid PH", "role": "MID", "hero": "Zhuxin", "kills": 4, "deaths": 1, "assists": 9, "gold": 11100, "kp_pct": 81.3 },
-      { "ign_raw": "Bennyqt", "team_raw": "Team Liquid PH", "role": "GOLD", "hero": "Granger", "kills": 5, "deaths": 2, "assists": 5, "gold": 13800, "kp_pct": 62.5 },
-      { "ign_raw": "Demonkite", "team_raw": "RORA", "role": "JGL", "hero": "Baxia", "kills": 2, "deaths": 4, "assists": 5, "gold": 10200, "kp_pct": 77.8 },
-      { "ign_raw": "Domengkite", "team_raw": "RORA", "role": "GOLD", "hero": "Beatrix", "kills": 4, "deaths": 3, "assists": 2, "gold": 12200, "kp_pct": 66.7 }
+      {
+        "ign_raw": "KarlTzy",
+        "team_raw": "Team Liquid PH",
+        "role": "JGL",
+        "hero": "Joy",
+        "kills": 6,
+        "deaths": 1,
+        "assists": 7,
+        "gold": 13200,
+        "kp_pct": 81.3
+      },
+      {
+        "ign_raw": "Sanji",
+        "team_raw": "Team Liquid PH",
+        "role": "MID",
+        "hero": "Zhuxin",
+        "kills": 4,
+        "deaths": 1,
+        "assists": 9,
+        "gold": 11100,
+        "kp_pct": 81.3
+      },
+      {
+        "ign_raw": "Bennyqt",
+        "team_raw": "Team Liquid PH",
+        "role": "GOLD",
+        "hero": "Granger",
+        "kills": 5,
+        "deaths": 2,
+        "assists": 5,
+        "gold": 13800,
+        "kp_pct": 62.5
+      },
+      {
+        "ign_raw": "Demonkite",
+        "team_raw": "RORA",
+        "role": "JGL",
+        "hero": "Baxia",
+        "kills": 2,
+        "deaths": 4,
+        "assists": 5,
+        "gold": 10200,
+        "kp_pct": 77.8
+      },
+      {
+        "ign_raw": "Domengkite",
+        "team_raw": "RORA",
+        "role": "GOLD",
+        "hero": "Beatrix",
+        "kills": 4,
+        "deaths": 3,
+        "assists": 2,
+        "gold": 12200,
+        "kp_pct": 66.7
+      }
     ]
   },
   {
@@ -138,11 +428,61 @@
     "duration_sec": 1080,
     "mvp_raw": "Bennyqt",
     "players": [
-      { "ign_raw": "TLPH.KarlTzy", "team_raw": "TLPH", "role": "JGL", "hero": "Hayabusa", "kills": 5, "deaths": 2, "assists": 7, "gold": 13700, "kp_pct": 75.0 },
-      { "ign_raw": "Sanji", "team_raw": "TLPH", "role": "MID", "hero": "Pharsa", "kills": 3, "deaths": 2, "assists": 10, "gold": 11200, "kp_pct": 81.3 },
-      { "ign_raw": "Bennyqt", "team_raw": "TLPH", "role": "GOLD", "hero": "Karrie", "kills": 8, "deaths": 1, "assists": 4, "gold": 15200, "kp_pct": 75.0 },
-      { "ign_raw": "Demonkite", "team_raw": "RORA", "role": "JGL", "hero": "Suyou", "kills": 4, "deaths": 4, "assists": 4, "gold": 11400, "kp_pct": 80.0 },
-      { "ign_raw": "Domengkite", "team_raw": "RORA", "role": "GOLD", "hero": "Claude", "kills": 3, "deaths": 3, "assists": 4, "gold": 12600, "kp_pct": 70.0 }
+      {
+        "ign_raw": "TLPH.KarlTzy",
+        "team_raw": "TLPH",
+        "role": "JGL",
+        "hero": "Hayabusa",
+        "kills": 5,
+        "deaths": 2,
+        "assists": 7,
+        "gold": 13700,
+        "kp_pct": 75
+      },
+      {
+        "ign_raw": "Sanji",
+        "team_raw": "TLPH",
+        "role": "MID",
+        "hero": "Pharsa",
+        "kills": 3,
+        "deaths": 2,
+        "assists": 10,
+        "gold": 11200,
+        "kp_pct": 81.3
+      },
+      {
+        "ign_raw": "Bennyqt",
+        "team_raw": "TLPH",
+        "role": "GOLD",
+        "hero": "Karrie",
+        "kills": 8,
+        "deaths": 1,
+        "assists": 4,
+        "gold": 15200,
+        "kp_pct": 75
+      },
+      {
+        "ign_raw": "Demonkite",
+        "team_raw": "RORA",
+        "role": "JGL",
+        "hero": "Suyou",
+        "kills": 4,
+        "deaths": 4,
+        "assists": 4,
+        "gold": 11400,
+        "kp_pct": 80
+      },
+      {
+        "ign_raw": "Domengkite",
+        "team_raw": "RORA",
+        "role": "GOLD",
+        "hero": "Claude",
+        "kills": 3,
+        "deaths": 3,
+        "assists": 4,
+        "gold": 12600,
+        "kp_pct": 70
+      }
     ]
   },
   {
@@ -159,10 +499,50 @@
     "duration_sec": 810,
     "mvp_raw": "K1NGKONG",
     "players": [
-      { "ign_raw": "K1NGKONG", "team_raw": "ONIC", "role": "JGL", "hero": "Fanny", "kills": 9, "deaths": 0, "assists": 5, "gold": 13400, "kp_pct": 82.4 },
-      { "ign_raw": "Kelra", "team_raw": "ONIC", "role": "GOLD", "hero": "Granger", "kills": 5, "deaths": 1, "assists": 6, "gold": 13900, "kp_pct": 64.7 },
-      { "ign_raw": "Super Frince", "team_raw": "ONIC", "role": "MID", "hero": "Yve", "kills": 2, "deaths": 1, "assists": 11, "gold": 10300, "kp_pct": 76.5 },
-      { "ign_raw": "Ch4knu", "team_raw": "OMG", "role": "ROAM", "hero": "Hylos", "kills": 1, "deaths": 5, "assists": 3, "gold": 6800, "kp_pct": 80.0 }
+      {
+        "ign_raw": "K1NGKONG",
+        "team_raw": "ONIC",
+        "role": "JGL",
+        "hero": "Fanny",
+        "kills": 9,
+        "deaths": 0,
+        "assists": 5,
+        "gold": 13400,
+        "kp_pct": 82.4
+      },
+      {
+        "ign_raw": "Kelra",
+        "team_raw": "ONIC",
+        "role": "GOLD",
+        "hero": "Granger",
+        "kills": 5,
+        "deaths": 1,
+        "assists": 6,
+        "gold": 13900,
+        "kp_pct": 64.7
+      },
+      {
+        "ign_raw": "Super Frince",
+        "team_raw": "ONIC",
+        "role": "MID",
+        "hero": "Yve",
+        "kills": 2,
+        "deaths": 1,
+        "assists": 11,
+        "gold": 10300,
+        "kp_pct": 76.5
+      },
+      {
+        "ign_raw": "Ch4knu",
+        "team_raw": "OMG",
+        "role": "ROAM",
+        "hero": "Hylos",
+        "kills": 1,
+        "deaths": 5,
+        "assists": 3,
+        "gold": 6800,
+        "kp_pct": 80
+      }
     ]
   },
   {
@@ -179,10 +559,50 @@
     "duration_sec": 890,
     "mvp_raw": "Kelra",
     "players": [
-      { "ign_raw": "K1NGKONG", "team_raw": "ONIC PH", "role": "JGL", "hero": "Joy", "kills": 6, "deaths": 1, "assists": 7, "gold": 13100, "kp_pct": 81.3 },
-      { "ign_raw": "Kelra", "team_raw": "ONIC PH", "role": "GOLD", "hero": "Harith", "kills": 7, "deaths": 0, "assists": 6, "gold": 14500, "kp_pct": 81.3 },
-      { "ign_raw": "Super Frince", "team_raw": "ONIC PH", "role": "MID", "hero": "Zhuxin", "kills": 2, "deaths": 1, "assists": 10, "gold": 10600, "kp_pct": 75.0 },
-      { "ign_raw": "Ch4knu", "team_raw": "Smart Omega", "role": "ROAM", "hero": "Chou", "kills": 0, "deaths": 4, "assists": 4, "gold": 7100, "kp_pct": 66.7 }
+      {
+        "ign_raw": "K1NGKONG",
+        "team_raw": "ONIC PH",
+        "role": "JGL",
+        "hero": "Joy",
+        "kills": 6,
+        "deaths": 1,
+        "assists": 7,
+        "gold": 13100,
+        "kp_pct": 81.3
+      },
+      {
+        "ign_raw": "Kelra",
+        "team_raw": "ONIC PH",
+        "role": "GOLD",
+        "hero": "Harith",
+        "kills": 7,
+        "deaths": 0,
+        "assists": 6,
+        "gold": 14500,
+        "kp_pct": 81.3
+      },
+      {
+        "ign_raw": "Super Frince",
+        "team_raw": "ONIC PH",
+        "role": "MID",
+        "hero": "Zhuxin",
+        "kills": 2,
+        "deaths": 1,
+        "assists": 10,
+        "gold": 10600,
+        "kp_pct": 75
+      },
+      {
+        "ign_raw": "Ch4knu",
+        "team_raw": "Smart Omega",
+        "role": "ROAM",
+        "hero": "Chou",
+        "kills": 0,
+        "deaths": 4,
+        "assists": 4,
+        "gold": 7100,
+        "kp_pct": 66.7
+      }
     ]
   },
   {
@@ -199,10 +619,50 @@
     "duration_sec": 990,
     "mvp_raw": "TLID.Faviannn",
     "players": [
-      { "ign_raw": "TLID.Faviannn", "team_raw": "Team Liquid ID", "role": "JGL", "hero": "Suyou", "kills": 7, "deaths": 2, "assists": 6, "gold": 13600, "kp_pct": 81.3 },
-      { "ign_raw": "TLID.AeronnShikii", "team_raw": "Team Liquid ID", "role": "GOLD", "hero": "Granger", "kills": 6, "deaths": 1, "assists": 5, "gold": 14400, "kp_pct": 68.8 },
-      { "ign_raw": "RRQ.Sutsujin", "team_raw": "RRQ Hoshi", "role": "JGL", "hero": "Alpha", "kills": 3, "deaths": 4, "assists": 5, "gold": 11200, "kp_pct": 80.0 },
-      { "ign_raw": "RRQ.Skylar", "team_raw": "RRQ Hoshi", "role": "GOLD", "hero": "Claude", "kills": 4, "deaths": 3, "assists": 3, "gold": 12900, "kp_pct": 70.0 }
+      {
+        "ign_raw": "TLID.Faviannn",
+        "team_raw": "Team Liquid ID",
+        "role": "JGL",
+        "hero": "Suyou",
+        "kills": 7,
+        "deaths": 2,
+        "assists": 6,
+        "gold": 13600,
+        "kp_pct": 81.3
+      },
+      {
+        "ign_raw": "TLID.AeronnShikii",
+        "team_raw": "Team Liquid ID",
+        "role": "GOLD",
+        "hero": "Granger",
+        "kills": 6,
+        "deaths": 1,
+        "assists": 5,
+        "gold": 14400,
+        "kp_pct": 68.8
+      },
+      {
+        "ign_raw": "RRQ.Sutsujin",
+        "team_raw": "RRQ Hoshi",
+        "role": "JGL",
+        "hero": "Alpha",
+        "kills": 3,
+        "deaths": 4,
+        "assists": 5,
+        "gold": 11200,
+        "kp_pct": 80
+      },
+      {
+        "ign_raw": "RRQ.Skylar",
+        "team_raw": "RRQ Hoshi",
+        "role": "GOLD",
+        "hero": "Claude",
+        "kills": 4,
+        "deaths": 3,
+        "assists": 3,
+        "gold": 12900,
+        "kp_pct": 70
+      }
     ]
   },
   {
@@ -219,10 +679,690 @@
     "duration_sec": 1110,
     "mvp_raw": "Skylar",
     "players": [
-      { "ign_raw": "Sutsujin", "team_raw": "RRQ", "role": "JGL", "hero": "Hayabusa", "kills": 6, "deaths": 2, "assists": 7, "gold": 13900, "kp_pct": 81.3 },
-      { "ign_raw": "Skylar", "team_raw": "RRQ", "role": "GOLD", "hero": "Beatrix", "kills": 8, "deaths": 1, "assists": 5, "gold": 15500, "kp_pct": 81.3 },
-      { "ign_raw": "Faviannn", "team_raw": "TLID", "role": "JGL", "hero": "Joy", "kills": 4, "deaths": 4, "assists": 4, "gold": 11800, "kp_pct": 72.7 },
-      { "ign_raw": "AeronnShikii", "team_raw": "TLID", "role": "GOLD", "hero": "Harith", "kills": 4, "deaths": 3, "assists": 4, "gold": 13100, "kp_pct": 72.7 }
+      {
+        "ign_raw": "Sutsujin",
+        "team_raw": "RRQ",
+        "role": "JGL",
+        "hero": "Hayabusa",
+        "kills": 6,
+        "deaths": 2,
+        "assists": 7,
+        "gold": 13900,
+        "kp_pct": 81.3
+      },
+      {
+        "ign_raw": "Skylar",
+        "team_raw": "RRQ",
+        "role": "GOLD",
+        "hero": "Beatrix",
+        "kills": 8,
+        "deaths": 1,
+        "assists": 5,
+        "gold": 15500,
+        "kp_pct": 81.3
+      },
+      {
+        "ign_raw": "Faviannn",
+        "team_raw": "TLID",
+        "role": "JGL",
+        "hero": "Joy",
+        "kills": 4,
+        "deaths": 4,
+        "assists": 4,
+        "gold": 11800,
+        "kp_pct": 72.7
+      },
+      {
+        "ign_raw": "AeronnShikii",
+        "team_raw": "TLID",
+        "role": "GOLD",
+        "hero": "Harith",
+        "kills": 4,
+        "deaths": 3,
+        "assists": 4,
+        "gold": 13100,
+        "kp_pct": 72.7
+      }
+    ]
+  },
+  {
+    "battle_id": "202604180601",
+    "region": "mpl-th",
+    "tournament": "MPL TH (sample)",
+    "match_id": "TH-W1-M1",
+    "game_no": 1,
+    "game_seq": 2026041800601,
+    "played_at": "2026-04-18T11:00:00Z",
+    "blue_team_raw": "Bangkok Nagas",
+    "red_team_raw": "LNP",
+    "winner_raw": "Bangkok Nagas",
+    "duration_sec": 968,
+    "mvp_raw": "BKN.Nakrob",
+    "has_timeline": true,
+    "generated_sample": true,
+    "players": [
+      {
+        "ign_raw": "Kaewta",
+        "team_raw": "Bangkok Nagas",
+        "role": "EXP",
+        "hero": "Paquito",
+        "kills": 2,
+        "deaths": 2,
+        "assists": 4,
+        "gold": 11375,
+        "kp_pct": 46.2
+      },
+      {
+        "ign_raw": "Rattan",
+        "team_raw": "Bangkok Nagas",
+        "role": "JGL",
+        "hero": "Hayabusa",
+        "kills": 4,
+        "deaths": 3,
+        "assists": 8,
+        "gold": 12776,
+        "kp_pct": 92.3
+      },
+      {
+        "ign_raw": "BKN.Suriya",
+        "team_raw": "Bangkok Nagas",
+        "role": "MID",
+        "hero": "Yve",
+        "kills": 4,
+        "deaths": 3,
+        "assists": 5,
+        "gold": 11914,
+        "kp_pct": 69.2
+      },
+      {
+        "ign_raw": "BKN.Pimmy",
+        "team_raw": "Bangkok Nagas",
+        "role": "GOLD",
+        "hero": "Granger",
+        "kills": 1,
+        "deaths": 4,
+        "assists": 7,
+        "gold": 12153,
+        "kp_pct": 61.5
+      },
+      {
+        "ign_raw": "BKN.Nakrob",
+        "team_raw": "Bangkok Nagas",
+        "role": "ROAM",
+        "hero": "Hylos",
+        "kills": 2,
+        "deaths": 0,
+        "assists": 9,
+        "gold": 8904,
+        "kp_pct": 84.6
+      },
+      {
+        "ign_raw": "Chaiyo",
+        "team_raw": "LNP",
+        "role": "EXP",
+        "hero": "Cici",
+        "kills": 6,
+        "deaths": 2,
+        "assists": 3,
+        "gold": 11336,
+        "kp_pct": 75
+      },
+      {
+        "ign_raw": "LNP.Dao",
+        "team_raw": "LNP",
+        "role": "JGL",
+        "hero": "Baxia",
+        "kills": 0,
+        "deaths": 4,
+        "assists": 8,
+        "gold": 10651,
+        "kp_pct": 66.7
+      },
+      {
+        "ign_raw": "LNP.Manee",
+        "team_raw": "LNP",
+        "role": "MID",
+        "hero": "Luo Yi",
+        "kills": 0,
+        "deaths": 4,
+        "assists": 5,
+        "gold": 9952,
+        "kp_pct": 41.7
+      },
+      {
+        "ign_raw": "Thanwa",
+        "team_raw": "LNP",
+        "role": "GOLD",
+        "hero": "Moskov",
+        "kills": 4,
+        "deaths": 2,
+        "assists": 4,
+        "gold": 12780,
+        "kp_pct": 66.7
+      },
+      {
+        "ign_raw": "Boonma",
+        "team_raw": "LNP",
+        "role": "ROAM",
+        "hero": "Franco",
+        "kills": 2,
+        "deaths": 1,
+        "assists": 6,
+        "gold": 7766,
+        "kp_pct": 66.7
+      }
+    ]
+  },
+  {
+    "battle_id": "202604180602",
+    "region": "mpl-th",
+    "tournament": "MPL TH (sample)",
+    "match_id": "TH-W1-M1",
+    "game_no": 2,
+    "game_seq": 2026041800602,
+    "played_at": "2026-04-18T11:45:00Z",
+    "blue_team_raw": "LNP",
+    "red_team_raw": "Bangkok Nagas",
+    "winner_raw": "Bangkok Nagas",
+    "duration_sec": 1088,
+    "mvp_raw": "BKN.Suriya",
+    "has_timeline": true,
+    "generated_sample": true,
+    "players": [
+      {
+        "ign_raw": "Chaiyo",
+        "team_raw": "LNP",
+        "role": "EXP",
+        "hero": "Cici",
+        "kills": 3,
+        "deaths": 5,
+        "assists": 8,
+        "gold": 11685,
+        "kp_pct": 68.8
+      },
+      {
+        "ign_raw": "Dao",
+        "team_raw": "LNP",
+        "role": "JGL",
+        "hero": "Joy",
+        "kills": 4,
+        "deaths": 3,
+        "assists": 10,
+        "gold": 13850,
+        "kp_pct": 87.5
+      },
+      {
+        "ign_raw": "LNP.Manee",
+        "team_raw": "LNP",
+        "role": "MID",
+        "hero": "Pharsa",
+        "kills": 4,
+        "deaths": 4,
+        "assists": 4,
+        "gold": 12741,
+        "kp_pct": 50
+      },
+      {
+        "ign_raw": "Thanwa",
+        "team_raw": "LNP",
+        "role": "GOLD",
+        "hero": "Beatrix",
+        "kills": 2,
+        "deaths": 5,
+        "assists": 4,
+        "gold": 13096,
+        "kp_pct": 37.5
+      },
+      {
+        "ign_raw": "LNP.Boonma",
+        "team_raw": "LNP",
+        "role": "ROAM",
+        "hero": "Hylos",
+        "kills": 3,
+        "deaths": 2,
+        "assists": 6,
+        "gold": 8963,
+        "kp_pct": 56.3
+      },
+      {
+        "ign_raw": "Kaewta",
+        "team_raw": "Bangkok Nagas",
+        "role": "EXP",
+        "hero": "Terizla",
+        "kills": 4,
+        "deaths": 5,
+        "assists": 13,
+        "gold": 12986,
+        "kp_pct": 89.5
+      },
+      {
+        "ign_raw": "Rattan",
+        "team_raw": "Bangkok Nagas",
+        "role": "JGL",
+        "hero": "Baxia",
+        "kills": 5,
+        "deaths": 4,
+        "assists": 10,
+        "gold": 14064,
+        "kp_pct": 78.9
+      },
+      {
+        "ign_raw": "BKN.Suriya",
+        "team_raw": "Bangkok Nagas",
+        "role": "MID",
+        "hero": "Valentina",
+        "kills": 3,
+        "deaths": 2,
+        "assists": 14,
+        "gold": 14055,
+        "kp_pct": 89.5
+      },
+      {
+        "ign_raw": "BKN.Pimmy",
+        "team_raw": "Bangkok Nagas",
+        "role": "GOLD",
+        "hero": "Claude",
+        "kills": 4,
+        "deaths": 3,
+        "assists": 10,
+        "gold": 15060,
+        "kp_pct": 73.7
+      },
+      {
+        "ign_raw": "Nakrob",
+        "team_raw": "Bangkok Nagas",
+        "role": "ROAM",
+        "hero": "Khufra",
+        "kills": 3,
+        "deaths": 2,
+        "assists": 13,
+        "gold": 9808,
+        "kp_pct": 84.2
+      }
+    ]
+  },
+  {
+    "battle_id": "202604190101",
+    "region": "mpl-ph",
+    "tournament": "MPL PH S17",
+    "match_id": "PH-W3-M1",
+    "game_no": 1,
+    "game_seq": 2026041900101,
+    "played_at": "2026-04-19T09:00:00Z",
+    "blue_team_raw": "TLPH",
+    "red_team_raw": "ONIC",
+    "winner_raw": "TLPH",
+    "duration_sec": 842,
+    "mvp_raw": "Bennyqt",
+    "has_timeline": true,
+    "generated_sample": true,
+    "players": [
+      {
+        "ign_raw": "Vanta",
+        "team_raw": "TLPH",
+        "role": "EXP",
+        "hero": "Paquito",
+        "kills": 9,
+        "deaths": 2,
+        "assists": 8,
+        "gold": 12218,
+        "kp_pct": 77.3
+      },
+      {
+        "ign_raw": "ECHO KarlTzy",
+        "team_raw": "TLPH",
+        "role": "JGL",
+        "hero": "Fanny",
+        "kills": 8,
+        "deaths": 3,
+        "assists": 8,
+        "gold": 12491,
+        "kp_pct": 72.7
+      },
+      {
+        "ign_raw": "TLPH.Sanji",
+        "team_raw": "TLPH",
+        "role": "MID",
+        "hero": "Valentina",
+        "kills": 2,
+        "deaths": 4,
+        "assists": 13,
+        "gold": 10887,
+        "kp_pct": 68.2
+      },
+      {
+        "ign_raw": "Bennyqt",
+        "team_raw": "TLPH",
+        "role": "GOLD",
+        "hero": "Karrie",
+        "kills": 1,
+        "deaths": 1,
+        "assists": 13,
+        "gold": 12538,
+        "kp_pct": 63.6
+      },
+      {
+        "ign_raw": "Halcyon",
+        "team_raw": "TLPH",
+        "role": "ROAM",
+        "hero": "Tigreal",
+        "kills": 2,
+        "deaths": 0,
+        "assists": 12,
+        "gold": 8359,
+        "kp_pct": 63.6
+      },
+      {
+        "ign_raw": "ONIC.Brask",
+        "team_raw": "ONIC",
+        "role": "EXP",
+        "hero": "Phoveus",
+        "kills": 2,
+        "deaths": 5,
+        "assists": 2,
+        "gold": 7870,
+        "kp_pct": 40
+      },
+      {
+        "ign_raw": "FNOP.K1NGKONG",
+        "team_raw": "ONIC",
+        "role": "JGL",
+        "hero": "Joy",
+        "kills": 2,
+        "deaths": 5,
+        "assists": 1,
+        "gold": 8510,
+        "kp_pct": 30
+      },
+      {
+        "ign_raw": "Super Frince",
+        "team_raw": "ONIC",
+        "role": "MID",
+        "hero": "Pharsa",
+        "kills": 1,
+        "deaths": 7,
+        "assists": 3,
+        "gold": 7988,
+        "kp_pct": 40
+      },
+      {
+        "ign_raw": "Kelra",
+        "team_raw": "ONIC",
+        "role": "GOLD",
+        "hero": "Moskov",
+        "kills": 1,
+        "deaths": 4,
+        "assists": 1,
+        "gold": 9328,
+        "kp_pct": 20
+      },
+      {
+        "ign_raw": "Mirelle",
+        "team_raw": "ONIC",
+        "role": "ROAM",
+        "hero": "Kaja",
+        "kills": 4,
+        "deaths": 1,
+        "assists": 2,
+        "gold": 6801,
+        "kp_pct": 60
+      }
+    ]
+  },
+  {
+    "battle_id": "202604190102",
+    "region": "mpl-ph",
+    "tournament": "MPL PH S17",
+    "match_id": "PH-W3-M1",
+    "game_no": 2,
+    "game_seq": 2026041900102,
+    "played_at": "2026-04-19T09:40:00Z",
+    "blue_team_raw": "Fnatic ONIC PH",
+    "red_team_raw": "Team Liquid PH",
+    "winner_raw": "Fnatic ONIC PH",
+    "duration_sec": 1124,
+    "mvp_raw": "Mirelle",
+    "has_timeline": true,
+    "generated_sample": true,
+    "players": [
+      {
+        "ign_raw": "Brask",
+        "team_raw": "Fnatic ONIC PH",
+        "role": "EXP",
+        "hero": "Arlott",
+        "kills": 3,
+        "deaths": 4,
+        "assists": 8,
+        "gold": 12676,
+        "kp_pct": 78.6
+      },
+      {
+        "ign_raw": "K1NGKONG",
+        "team_raw": "Fnatic ONIC PH",
+        "role": "JGL",
+        "hero": "Hayabusa",
+        "kills": 5,
+        "deaths": 3,
+        "assists": 9,
+        "gold": 14838,
+        "kp_pct": 100
+      },
+      {
+        "ign_raw": "ONIC.SuperFrince",
+        "team_raw": "Fnatic ONIC PH",
+        "role": "MID",
+        "hero": "Valentina",
+        "kills": 1,
+        "deaths": 5,
+        "assists": 10,
+        "gold": 12798,
+        "kp_pct": 78.6
+      },
+      {
+        "ign_raw": "ONIC Kelra",
+        "team_raw": "Fnatic ONIC PH",
+        "role": "GOLD",
+        "hero": "Beatrix",
+        "kills": 1,
+        "deaths": 2,
+        "assists": 8,
+        "gold": 14686,
+        "kp_pct": 64.3
+      },
+      {
+        "ign_raw": "Mirelle",
+        "team_raw": "Fnatic ONIC PH",
+        "role": "ROAM",
+        "hero": "Tigreal",
+        "kills": 4,
+        "deaths": 1,
+        "assists": 8,
+        "gold": 9882,
+        "kp_pct": 85.7
+      },
+      {
+        "ign_raw": "Vanta",
+        "team_raw": "Team Liquid PH",
+        "role": "EXP",
+        "hero": "Phoveus",
+        "kills": 2,
+        "deaths": 4,
+        "assists": 6,
+        "gold": 11778,
+        "kp_pct": 53.3
+      },
+      {
+        "ign_raw": "ECHO KarlTzy",
+        "team_raw": "Team Liquid PH",
+        "role": "JGL",
+        "hero": "Fanny",
+        "kills": 4,
+        "deaths": 1,
+        "assists": 5,
+        "gold": 14493,
+        "kp_pct": 60
+      },
+      {
+        "ign_raw": "Sanji",
+        "team_raw": "Team Liquid PH",
+        "role": "MID",
+        "hero": "Pharsa",
+        "kills": 7,
+        "deaths": 3,
+        "assists": 4,
+        "gold": 13918,
+        "kp_pct": 73.3
+      },
+      {
+        "ign_raw": "TLPH.Bennyqt",
+        "team_raw": "Team Liquid PH",
+        "role": "GOLD",
+        "hero": "Claude",
+        "kills": 1,
+        "deaths": 4,
+        "assists": 1,
+        "gold": 13003,
+        "kp_pct": 13.3
+      },
+      {
+        "ign_raw": "Halcyon",
+        "team_raw": "Team Liquid PH",
+        "role": "ROAM",
+        "hero": "Kaja",
+        "kills": 1,
+        "deaths": 2,
+        "assists": 9,
+        "gold": 8851,
+        "kp_pct": 66.7
+      }
+    ]
+  },
+  {
+    "battle_id": "202604190103",
+    "region": "mpl-ph",
+    "tournament": "MPL PH S17",
+    "match_id": "PH-W3-M1",
+    "game_no": 3,
+    "game_seq": 2026041900103,
+    "played_at": "2026-04-19T10:30:00Z",
+    "blue_team_raw": "Echo",
+    "red_team_raw": "ONIC PH",
+    "winner_raw": "Echo",
+    "duration_sec": 1036,
+    "mvp_raw": "Halcyon",
+    "has_timeline": true,
+    "generated_sample": true,
+    "players": [
+      {
+        "ign_raw": "Vanta",
+        "team_raw": "Echo",
+        "role": "EXP",
+        "hero": "Terizla",
+        "kills": 2,
+        "deaths": 3,
+        "assists": 11,
+        "gold": 11965,
+        "kp_pct": 86.7
+      },
+      {
+        "ign_raw": "ECHO KarlTzy",
+        "team_raw": "Echo",
+        "role": "JGL",
+        "hero": "Lancelot",
+        "kills": 4,
+        "deaths": 3,
+        "assists": 7,
+        "gold": 13471,
+        "kp_pct": 73.3
+      },
+      {
+        "ign_raw": "TLPH.Sanji",
+        "team_raw": "Echo",
+        "role": "MID",
+        "hero": "Kagura",
+        "kills": 0,
+        "deaths": 3,
+        "assists": 7,
+        "gold": 11725,
+        "kp_pct": 46.7
+      },
+      {
+        "ign_raw": "Bennyqt",
+        "team_raw": "Echo",
+        "role": "GOLD",
+        "hero": "Beatrix",
+        "kills": 8,
+        "deaths": 4,
+        "assists": 1,
+        "gold": 14138,
+        "kp_pct": 60
+      },
+      {
+        "ign_raw": "Halcyon",
+        "team_raw": "Echo",
+        "role": "ROAM",
+        "hero": "Franco",
+        "kills": 1,
+        "deaths": 1,
+        "assists": 9,
+        "gold": 8604,
+        "kp_pct": 66.7
+      },
+      {
+        "ign_raw": "Brask",
+        "team_raw": "ONIC PH",
+        "role": "EXP",
+        "hero": "Cici",
+        "kills": 3,
+        "deaths": 3,
+        "assists": 5,
+        "gold": 11439,
+        "kp_pct": 57.1
+      },
+      {
+        "ign_raw": "FNOP.K1NGKONG",
+        "team_raw": "ONIC PH",
+        "role": "JGL",
+        "hero": "Fanny",
+        "kills": 0,
+        "deaths": 5,
+        "assists": 3,
+        "gold": 10991,
+        "kp_pct": 21.4
+      },
+      {
+        "ign_raw": "Super Frince",
+        "team_raw": "ONIC PH",
+        "role": "MID",
+        "hero": "Valentina",
+        "kills": 6,
+        "deaths": 3,
+        "assists": 6,
+        "gold": 12991,
+        "kp_pct": 85.7
+      },
+      {
+        "ign_raw": "ONIC Kelra",
+        "team_raw": "ONIC PH",
+        "role": "GOLD",
+        "hero": "Brody",
+        "kills": 0,
+        "deaths": 4,
+        "assists": 2,
+        "gold": 12184,
+        "kp_pct": 14.3
+      },
+      {
+        "ign_raw": "ONIC.Mirelle",
+        "team_raw": "ONIC PH",
+        "role": "ROAM",
+        "hero": "Gatotkaca",
+        "kills": 5,
+        "deaths": 0,
+        "assists": 3,
+        "gold": 9162,
+        "kp_pct": 57.1
+      }
     ]
   },
   {
@@ -239,11 +1379,189 @@
     "duration_sec": 1050,
     "mvp_raw": "KarlTzy",
     "players": [
-      { "ign_raw": "KarlTzy", "team_raw": "Team Liquid PH", "role": "JGL", "hero": "Suyou", "kills": 7, "deaths": 1, "assists": 8, "gold": 14200, "kp_pct": 83.3 },
-      { "ign_raw": "Sanji", "team_raw": "Team Liquid PH", "role": "MID", "hero": "Pharsa", "kills": 4, "deaths": 2, "assists": 11, "gold": 11900, "kp_pct": 83.3 },
-      { "ign_raw": "Bennyqt", "team_raw": "Team Liquid PH", "role": "GOLD", "hero": "Granger", "kills": 6, "deaths": 2, "assists": 5, "gold": 14800, "kp_pct": 61.1 },
-      { "ign_raw": "SRG.Sekys", "team_raw": "Selangor Red Giants", "role": "JGL", "hero": "Joy", "kills": 5, "deaths": 4, "assists": 4, "gold": 12400, "kp_pct": 81.8 },
-      { "ign_raw": "SRG.Innocent", "team_raw": "Selangor Red Giants", "role": "GOLD", "hero": "Beatrix", "kills": 4, "deaths": 3, "assists": 4, "gold": 13300, "kp_pct": 72.7 }
+      {
+        "ign_raw": "KarlTzy",
+        "team_raw": "Team Liquid PH",
+        "role": "JGL",
+        "hero": "Suyou",
+        "kills": 7,
+        "deaths": 1,
+        "assists": 8,
+        "gold": 14200,
+        "kp_pct": 83.3
+      },
+      {
+        "ign_raw": "Sanji",
+        "team_raw": "Team Liquid PH",
+        "role": "MID",
+        "hero": "Pharsa",
+        "kills": 4,
+        "deaths": 2,
+        "assists": 11,
+        "gold": 11900,
+        "kp_pct": 83.3
+      },
+      {
+        "ign_raw": "Bennyqt",
+        "team_raw": "Team Liquid PH",
+        "role": "GOLD",
+        "hero": "Granger",
+        "kills": 6,
+        "deaths": 2,
+        "assists": 5,
+        "gold": 14800,
+        "kp_pct": 61.1
+      },
+      {
+        "ign_raw": "SRG.Sekys",
+        "team_raw": "Selangor Red Giants",
+        "role": "JGL",
+        "hero": "Joy",
+        "kills": 5,
+        "deaths": 4,
+        "assists": 4,
+        "gold": 12400,
+        "kp_pct": 81.8
+      },
+      {
+        "ign_raw": "SRG.Innocent",
+        "team_raw": "Selangor Red Giants",
+        "role": "GOLD",
+        "hero": "Beatrix",
+        "kills": 4,
+        "deaths": 3,
+        "assists": 4,
+        "gold": 13300,
+        "kp_pct": 72.7
+      }
+    ]
+  },
+  {
+    "battle_id": "202607180102",
+    "region": "msc-2026",
+    "tournament": "MSC 2026",
+    "match_id": "MSC-QF-M1",
+    "game_no": 2,
+    "game_seq": 2026071800102,
+    "played_at": "2026-07-18T14:45:00Z",
+    "blue_team_raw": "Selangor Red Giants",
+    "red_team_raw": "Echo",
+    "winner_raw": "Selangor Red Giants",
+    "duration_sec": 1152,
+    "mvp_raw": "SRG.Sekys",
+    "has_timeline": true,
+    "generated_sample": true,
+    "players": [
+      {
+        "ign_raw": "Tavros",
+        "team_raw": "Selangor Red Giants",
+        "role": "EXP",
+        "hero": "Arlott",
+        "kills": 2,
+        "deaths": 3,
+        "assists": 4,
+        "gold": 12405,
+        "kp_pct": 50
+      },
+      {
+        "ign_raw": "SRG.Sekys",
+        "team_raw": "Selangor Red Giants",
+        "role": "JGL",
+        "hero": "Alpha",
+        "kills": 4,
+        "deaths": 2,
+        "assists": 8,
+        "gold": 15040,
+        "kp_pct": 100
+      },
+      {
+        "ign_raw": "Quill",
+        "team_raw": "Selangor Red Giants",
+        "role": "MID",
+        "hero": "Luo Yi",
+        "kills": 2,
+        "deaths": 3,
+        "assists": 7,
+        "gold": 13391,
+        "kp_pct": 75
+      },
+      {
+        "ign_raw": "SRG.Innocent",
+        "team_raw": "Selangor Red Giants",
+        "role": "GOLD",
+        "hero": "Claude",
+        "kills": 1,
+        "deaths": 3,
+        "assists": 8,
+        "gold": 14968,
+        "kp_pct": 75
+      },
+      {
+        "ign_raw": "Ostra",
+        "team_raw": "Selangor Red Giants",
+        "role": "ROAM",
+        "hero": "Gatotkaca",
+        "kills": 3,
+        "deaths": 2,
+        "assists": 6,
+        "gold": 9466,
+        "kp_pct": 75
+      },
+      {
+        "ign_raw": "TLPH.Vanta",
+        "team_raw": "Echo",
+        "role": "EXP",
+        "hero": "Lapu-Lapu",
+        "kills": 6,
+        "deaths": 2,
+        "assists": 6,
+        "gold": 13961,
+        "kp_pct": 92.3
+      },
+      {
+        "ign_raw": "TLPH.KarlTzy",
+        "team_raw": "Echo",
+        "role": "JGL",
+        "hero": "Suyou",
+        "kills": 0,
+        "deaths": 3,
+        "assists": 9,
+        "gold": 13666,
+        "kp_pct": 69.2
+      },
+      {
+        "ign_raw": "TLPH.Sanji",
+        "team_raw": "Echo",
+        "role": "MID",
+        "hero": "Pharsa",
+        "kills": 1,
+        "deaths": 3,
+        "assists": 11,
+        "gold": 13375,
+        "kp_pct": 92.3
+      },
+      {
+        "ign_raw": "TLPH.Bennyqt",
+        "team_raw": "Echo",
+        "role": "GOLD",
+        "hero": "Brody",
+        "kills": 3,
+        "deaths": 3,
+        "assists": 4,
+        "gold": 14848,
+        "kp_pct": 53.8
+      },
+      {
+        "ign_raw": "TLPH.Halcyon",
+        "team_raw": "Echo",
+        "role": "ROAM",
+        "hero": "Kaja",
+        "kills": 3,
+        "deaths": 1,
+        "assists": 7,
+        "gold": 9714,
+        "kp_pct": 76.9
+      }
     ]
   }
 ]

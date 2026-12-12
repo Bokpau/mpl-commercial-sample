@@ -7,9 +7,10 @@ const aliases = JSON.parse(
 const rawGames = JSON.parse(
   fs.readFileSync(path.join(__dirname, '..', 'data', 'games.json'), 'utf8')
 );
-const rawReplays = JSON.parse(
-  fs.readFileSync(path.join(__dirname, '..', 'data', 'replays.json'), 'utf8')
+const tenantConfig = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '..', 'data', 'tenants.json'), 'utf8')
 );
+const REGION_SCOPE = new Map(tenantConfig.known_regions.map((r) => [r.id, r.scope]));
 
 // Build normalized lookup maps (Identity Rule 0)
 const teamAliasMap = new Map();
@@ -38,25 +39,34 @@ function resolvePlayerKey(raw) {
   return playerAliasMap.get(String(raw).trim().toLowerCase()) || null;
 }
 
+// Rule 9: regional scopes show regional_code; international or combined scopes show intl_code
+function isCombinedScope(regionScope) {
+  return regionScope === 'all' || regionScope === 'licensed' || REGION_SCOPE.get(regionScope) === 'international';
+}
+
 function teamDisplayCode(teamKey, regionScope) {
   const info = aliases.teams[teamKey];
   if (!info) return teamKey;
-  return regionScope === 'all' || regionScope === 'msc-2026'
-    ? info.intl_code
-    : info.regional_code;
+  return isCombinedScope(regionScope) ? info.intl_code : info.regional_code;
 }
 
-function getScopedGames(regionScope) {
+/**
+ * regionScope: a region id, 'all' (every region) or 'licensed' (union of regionList).
+ * regionList: the concrete region ids the scope resolves to (set by requireTenant).
+ */
+function getScopedGames(regionScope, regionList = null) {
   const filtered =
     regionScope === 'all'
       ? rawGames
-      : rawGames.filter((g) => g.region === regionScope);
+      : regionScope === 'licensed'
+        ? rawGames.filter((g) => (regionList || []).includes(g.region))
+        : rawGames.filter((g) => g.region === regionScope);
   // Always sort by game_seq (Stats Rules §1)
   return [...filtered].sort((a, b) => a.game_seq - b.game_seq);
 }
 
-function computeStandings(regionScope) {
-  const games = getScopedGames(regionScope);
+function computeStandings(regionScope, regionList = null) {
+  const games = getScopedGames(regionScope, regionList);
   const byTeam = new Map();
   const byMatch = new Map();
 
@@ -147,8 +157,8 @@ function computeStandings(regionScope) {
   return rows.map((r, idx) => ({ rank: idx + 1, ...r }));
 }
 
-function computePlayers(regionScope, teamFilterRaw = null) {
-  const games = getScopedGames(regionScope);
+function computePlayers(regionScope, teamFilterRaw = null, regionList = null) {
+  const games = getScopedGames(regionScope, regionList);
   const filterTeamKey = teamFilterRaw ? resolveTeamKey(teamFilterRaw) : null;
   if (teamFilterRaw && !filterTeamKey) {
     return { invalidTeam: true, rows: [] };
@@ -224,14 +234,14 @@ function computePlayers(regionScope, teamFilterRaw = null) {
   return { invalidTeam: false, rows: rows.map((r, i) => ({ rank: i + 1, ...r })) };
 }
 
-function computeProducerMatchPack(regionScope, teamARaw, teamBRaw) {
+function computeProducerMatchPack(regionScope, teamARaw, teamBRaw, regionList = null) {
   const keyA = resolveTeamKey(teamARaw);
   const keyB = resolveTeamKey(teamBRaw);
   if (!keyA || !keyB || keyA === keyB) {
     return { error: 'Provide two distinct valid team codes or aliases (e.g. teamA=TLPH&teamB=ONIC).' };
   }
 
-  const games = getScopedGames(regionScope);
+  const games = getScopedGames(regionScope, regionList);
   const h2hGames = games.filter((g) => {
     const b = resolveTeamKey(g.blue_team_raw);
     const r = resolveTeamKey(g.red_team_raw);
@@ -246,11 +256,11 @@ function computeProducerMatchPack(regionScope, teamARaw, teamBRaw) {
     if (w === keyB) winsB += 1;
   }
 
-  const standings = computeStandings(regionScope);
+  const standings = computeStandings(regionScope, regionList);
   const standingA = standings.find((s) => s.team_key === keyA) || null;
   const standingB = standings.find((s) => s.team_key === keyB) || null;
-  const playersA = computePlayers(regionScope, keyA).rows.slice(0, 3);
-  const playersB = computePlayers(regionScope, keyB).rows.slice(0, 3);
+  const playersA = computePlayers(regionScope, keyA, regionList).rows.slice(0, 3);
+  const playersB = computePlayers(regionScope, keyB, regionList).rows.slice(0, 3);
 
   const codeA = teamDisplayCode(keyA, regionScope);
   const codeB = teamDisplayCode(keyB, regionScope);
@@ -282,40 +292,14 @@ function computeProducerMatchPack(regionScope, teamARaw, teamBRaw) {
   };
 }
 
-function listReplayGames(regionScope) {
-  const games = getScopedGames(regionScope);
-  return games
-    .filter((g) => Boolean(rawReplays[g.battle_id]))
-    .map((g) => ({
-      battle_id: g.battle_id,
-      region: g.region,
-      tournament: g.tournament,
-      game_seq: g.game_seq,
-      played_at: g.played_at,
-      blue_team: teamDisplayCode(resolveTeamKey(g.blue_team_raw), regionScope),
-      red_team: teamDisplayCode(resolveTeamKey(g.red_team_raw), regionScope),
-      winner: teamDisplayCode(resolveTeamKey(g.winner_raw), regionScope),
-      duration_sec: g.duration_sec,
-      findings_count: rawReplays[g.battle_id].macro_findings.length
-    }));
-}
-
-function getReplayByBattleId(battleId) {
-  const replay = rawReplays[battleId];
-  if (!replay) return null;
-  const blue = aliases.teams[replay.blue_team_key];
-  const red = aliases.teams[replay.red_team_key];
-  return {
-    ...replay,
-    blue_team: { team_key: blue.team_key, code: blue.regional_code, name: blue.name, color: '#3B82F6' },
-    red_team: { team_key: red.team_key, code: red.regional_code, name: red.name, color: '#EF4444' }
-  };
-}
-
 module.exports = {
+  aliases,
+  resolveTeamKey,
+  resolvePlayerKey,
+  teamDisplayCode,
+  isCombinedScope,
+  getScopedGames,
   computeStandings,
   computePlayers,
-  computeProducerMatchPack,
-  listReplayGames,
-  getReplayByBattleId
+  computeProducerMatchPack
 };
