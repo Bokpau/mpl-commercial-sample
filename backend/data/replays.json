@@ -1,0 +1,130 @@
+{
+  "202604050101": {
+    "battle_id": "202604050101",
+    "region": "mpl-ph",
+    "tournament": "MPL PH S17",
+    "title": "TLPH vs ONIC — Game 1 (Sample xl 1s Timeline)",
+    "vod_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "duration_sec": 912,
+    "blue_team_key": "team_tlph",
+    "red_team_key": "team_onic_ph",
+    "macro_findings": [
+      { "sec": 125, "type": "turtle", "team": "blue", "label": "First Turtle setup — TLPH mid priority 12s early" },
+      { "sec": 310, "type": "gank", "team": "blue", "label": "Gold lane 3-man dive — KarlTzy & Sanji cross-map" },
+      { "sec": 540, "type": "lord", "team": "blue", "label": "First Lord zone — Pharsa Feather Air Strike denies river" },
+      { "sec": 780, "type": "push", "team": "blue", "label": "Top inhibitor siege with enhanced Lord (+5.2k gold)" }
+    ],
+    "keyframes": [
+      {
+        "sec": 60,
+        "gold_diff": 250,
+        "units": [
+          { "ign": "KarlTzy", "team": "blue", "role": "JGL", "x": 34, "y": 54 },
+          { "ign": "Sanji", "team": "blue", "role": "MID", "x": 45, "y": 53 },
+          { "ign": "Bennyqt", "team": "blue", "role": "GOLD", "x": 20, "y": 24 },
+          { "ign": "K1NGKONG", "team": "red", "role": "JGL", "x": 66, "y": 46 },
+          { "ign": "Super Frince", "team": "red", "role": "MID", "x": 55, "y": 47 },
+          { "ign": "Kelra", "team": "red", "role": "GOLD", "x": 80, "y": 76 }
+        ]
+      },
+      {
+        "sec": 125,
+        "gold_diff": 1100,
+        "units": [
+          { "ign": "KarlTzy", "team": "blue", "role": "JGL", "x": 36, "y": 36 },
+          { "ign": "Sanji", "team": "blue", "role": "MID", "x": 42, "y": 44 },
+          { "ign": "Bennyqt", "team": "blue", "role": "GOLD", "x": 24, "y": 22 },
+          { "ign": "K1NGKONG", "team": "red", "role": "JGL", "x": 44, "y": 32 },
+          { "ign": "Super Frince", "team": "red", "role": "MID", "x": 52, "y": 41 },
+          { "ign": "Kelra", "team": "red", "role": "GOLD", "x": 78, "y": 78 }
+        ]
+      },
+      {
+        "sec": 310,
+        "gold_diff": 2600,
+        "units": [
+          { "ign": "KarlTzy", "team": "blue", "role": "JGL", "x": 22, "y": 19 },
+          { "ign": "Sanji", "team": "blue", "role": "MID", "x": 28, "y": 25 },
+          { "ign": "Bennyqt", "team": "blue", "role": "GOLD", "x": 18, "y": 20 },
+          { "ign": "K1NGKONG", "team": "red", "role": "JGL", "x": 54, "y": 48 },
+          { "ign": "Super Frince", "team": "red", "role": "MID", "x": 48, "y": 42 },
+          { "ign": "Kelra", "team": "red", "role": "GOLD", "x": 26, "y": 17 }
+        ]
+      },
+      {
+        "sec": 540,
+        "gold_diff": 4100,
+        "units": [
+          { "ign": "KarlTzy", "team": "blue", "role": "JGL", "x": 64, "y": 64 },
+          { "ign": "Sanji", "team": "blue", "role": "MID", "x": 58, "y": 58 },
+          { "ign": "Bennyqt", "team": "blue", "role": "GOLD", "x": 60, "y": 69 },
+          { "ign": "K1NGKONG", "team": "red", "role": "JGL", "x": 71, "y": 55 },
+          { "ign": "Super Frince", "team": "red", "role": "MID", "x": 68, "y": 50 },
+          { "ign": "Kelra", "team": "red", "role": "GOLD", "x": 74, "y": 60 }
+        ]
+      },
+      {
+        "sec": 780,
+        "gold_diff": 5200,
+        "units": [
+          { "ign": "KarlTzy", "team": "blue", "role": "JGL", "x": 76, "y": 24 },
+          { "ign": "Sanji", "team": "blue", "role": "MID", "x": 70, "y": 28 },
+          { "ign": "Bennyqt", "team": "blue", "role": "GOLD", "x": 74, "y": 20 },
+          { "ign": "K1NGKONG", "team": "red", "role": "JGL", "x": 83, "y": 21 },
+          { "ign": "Super Frince", "team": "red", "role": "MID", "x": 81, "y": 26 },
+          { "ign": "Kelra", "team": "red", "role": "GOLD", "x": 85, "y": 24 }
+        ]
+      }
+    ]
+  },
+  "202607180101": {
+    "battle_id": "202607180101",
+    "region": "msc-2026",
+    "tournament": "MSC 2026",
+    "title": "TLPH vs SRG — MSC QF Game 1 (Sample xl 1s Timeline)",
+    "vod_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "duration_sec": 1050,
+    "blue_team_key": "team_tlph",
+    "red_team_key": "team_srg",
+    "macro_findings": [
+      { "sec": 130, "type": "turtle", "team": "red", "label": "SRG steals First Turtle via Joy dive" },
+      { "sec": 420, "type": "teamfight", "team": "blue", "label": "Mid river counter-engage — 3-for-1 swing for TLPH" },
+      { "sec": 720, "type": "lord", "team": "blue", "label": "Clean Lord secure after picking off SRG roam" }
+    ],
+    "keyframes": [
+      {
+        "sec": 130,
+        "gold_diff": -600,
+        "units": [
+          { "ign": "KarlTzy", "team": "blue", "role": "JGL", "x": 38, "y": 38 },
+          { "ign": "Sanji", "team": "blue", "role": "MID", "x": 45, "y": 46 },
+          { "ign": "Bennyqt", "team": "blue", "role": "GOLD", "x": 21, "y": 24 },
+          { "ign": "Sekys", "team": "red", "role": "JGL", "x": 35, "y": 35 },
+          { "ign": "Innocent", "team": "red", "role": "GOLD", "x": 79, "y": 76 }
+        ]
+      },
+      {
+        "sec": 420,
+        "gold_diff": 1850,
+        "units": [
+          { "ign": "KarlTzy", "team": "blue", "role": "JGL", "x": 49, "y": 51 },
+          { "ign": "Sanji", "team": "blue", "role": "MID", "x": 44, "y": 54 },
+          { "ign": "Bennyqt", "team": "blue", "role": "GOLD", "x": 52, "y": 47 },
+          { "ign": "Sekys", "team": "red", "role": "JGL", "x": 54, "y": 45 },
+          { "ign": "Innocent", "team": "red", "role": "GOLD", "x": 60, "y": 44 }
+        ]
+      },
+      {
+        "sec": 720,
+        "gold_diff": 4400,
+        "units": [
+          { "ign": "KarlTzy", "team": "blue", "role": "JGL", "x": 65, "y": 63 },
+          { "ign": "Sanji", "team": "blue", "role": "MID", "x": 58, "y": 57 },
+          { "ign": "Bennyqt", "team": "blue", "role": "GOLD", "x": 62, "y": 68 },
+          { "ign": "Sekys", "team": "red", "role": "JGL", "x": 75, "y": 55 },
+          { "ign": "Innocent", "team": "red", "role": "GOLD", "x": 78, "y": 59 }
+        ]
+      }
+    ]
+  }
+}

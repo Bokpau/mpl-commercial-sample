@@ -1,0 +1,33 @@
+{
+  "known_regions": [
+    { "id": "mpl-ph", "label": "MPL PH S17", "scope": "regional" },
+    { "id": "mpl-id", "label": "MPL ID S17", "scope": "regional" },
+    { "id": "msc-2026", "label": "MSC 2026", "scope": "international" }
+  ],
+  "tenants": [
+    {
+      "tenant_id": "org_ph_data",
+      "name": "PH Analyst Desk (Data Only)",
+      "tier": "Regional Data",
+      "api_key": "demo_ph_data_only",
+      "regions": ["mpl-ph"],
+      "modules": ["data"]
+    },
+    {
+      "tenant_id": "org_ph_broadcast",
+      "name": "MPL PH Broadcast Desk",
+      "tier": "Regional Broadcast Pack",
+      "api_key": "demo_ph_producer",
+      "regions": ["mpl-ph"],
+      "modules": ["data", "producer"]
+    },
+    {
+      "tenant_id": "org_global_pro",
+      "name": "Global Pro Org (All 3 Products)",
+      "tier": "Global All-Access",
+      "api_key": "demo_global_full",
+      "regions": ["*"],
+      "modules": ["data", "producer", "replay"]
+    }
+  ]
+}
