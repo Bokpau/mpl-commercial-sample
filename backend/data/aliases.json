@@ -7,7 +7,13 @@
       "name": "Team Liquid PH",
       "color": "#3B82F6",
       "region": "mpl-ph",
-      "aliases": ["TLPH", "Team Liquid PH", "Echo", "ECHO PH", "Liquid PH"]
+      "aliases": [
+        "TLPH",
+        "Team Liquid PH",
+        "Echo",
+        "ECHO PH",
+        "Liquid PH"
+      ]
     },
     "team_onic_ph": {
       "team_key": "team_onic_ph",
@@ -16,7 +22,13 @@
       "name": "ONIC Philippines",
       "color": "#FFD700",
       "region": "mpl-ph",
-      "aliases": ["ONIC", "ONIC PH", "FNOP", "Fnatic ONIC PH", "ONIC Philippines"]
+      "aliases": [
+        "ONIC",
+        "ONIC PH",
+        "FNOP",
+        "Fnatic ONIC PH",
+        "ONIC Philippines"
+      ]
     },
     "team_rora": {
       "team_key": "team_rora",
@@ -25,7 +37,12 @@
       "name": "Aurora Gaming",
       "color": "#38BDF8",
       "region": "mpl-ph",
-      "aliases": ["RORA", "Aurora", "Aurora Gaming", "RORA PH"]
+      "aliases": [
+        "RORA",
+        "Aurora",
+        "Aurora Gaming",
+        "RORA PH"
+      ]
     },
     "team_omg": {
       "team_key": "team_omg",
@@ -34,7 +51,11 @@
       "name": "Smart Omega",
       "color": "#22C55E",
       "region": "mpl-ph",
-      "aliases": ["OMG", "Smart Omega", "Omega Esports"]
+      "aliases": [
+        "OMG",
+        "Smart Omega",
+        "Omega Esports"
+      ]
     },
     "team_tlid": {
       "team_key": "team_tlid",
@@ -43,7 +64,11 @@
       "name": "Team Liquid ID",
       "color": "#60A5FA",
       "region": "mpl-id",
-      "aliases": ["TLID", "Team Liquid ID", "Aura Fire"]
+      "aliases": [
+        "TLID",
+        "Team Liquid ID",
+        "Aura Fire"
+      ]
     },
     "team_rrq": {
       "team_key": "team_rrq",
@@ -52,7 +77,11 @@
       "name": "RRQ Hoshi",
       "color": "#F59E0B",
       "region": "mpl-id",
-      "aliases": ["RRQ", "RRQ Hoshi", "Rex Regum Qeon"]
+      "aliases": [
+        "RRQ",
+        "RRQ Hoshi",
+        "Rex Regum Qeon"
+      ]
     },
     "team_srg": {
       "team_key": "team_srg",
@@ -61,7 +90,39 @@
       "name": "Selangor Red Giants",
       "color": "#EF4444",
       "region": "msc-2026",
-      "aliases": ["SRG", "Selangor Red Giants", "SRG.OG"]
+      "aliases": [
+        "SRG",
+        "Selangor Red Giants",
+        "SRG.OG"
+      ]
+    },
+    "team_bkn": {
+      "team_key": "team_bkn",
+      "regional_code": "BKN",
+      "intl_code": "BKN TH",
+      "name": "Bangkok Nagas (fictional)",
+      "color": "#A855F7",
+      "region": "msl-th",
+      "aliases": [
+        "BKN",
+        "Bangkok Nagas",
+        "BKN TH",
+        "Nagas"
+      ]
+    },
+    "team_lnp": {
+      "team_key": "team_lnp",
+      "regional_code": "LNP",
+      "intl_code": "LNP TH",
+      "name": "Lanna Phoenix (fictional)",
+      "color": "#F97316",
+      "region": "msl-th",
+      "aliases": [
+        "LNP",
+        "Lanna Phoenix",
+        "LNP TH",
+        "Phoenix TH"
+      ]
     }
   },
   "players": {
@@ -69,91 +130,311 @@
       "player_key": "player_karltzy",
       "ign": "KarlTzy",
       "role": "JGL",
-      "aliases": ["KarlTzy", "TLPH.KarlTzy", "ECHO KarlTzy"]
+      "aliases": [
+        "KarlTzy",
+        "TLPH.KarlTzy",
+        "ECHO KarlTzy"
+      ]
     },
     "player_sanji": {
       "player_key": "player_sanji",
       "ign": "Sanji",
       "role": "MID",
-      "aliases": ["Sanji", "TLPH.Sanji", "ECHO Sanji"]
+      "aliases": [
+        "Sanji",
+        "TLPH.Sanji",
+        "ECHO Sanji"
+      ]
     },
     "player_bennyqt": {
       "player_key": "player_bennyqt",
       "ign": "Bennyqt",
       "role": "GOLD",
-      "aliases": ["Bennyqt", "TLPH.Bennyqt", "ECHO Bennyqt"]
+      "aliases": [
+        "Bennyqt",
+        "TLPH.Bennyqt",
+        "ECHO Bennyqt"
+      ]
     },
     "player_k1ngkong": {
       "player_key": "player_k1ngkong",
       "ign": "K1NGKONG",
       "role": "JGL",
-      "aliases": ["K1NGKONG", "FNOP.K1NGKONG", "ONIC K1NGKONG"]
+      "aliases": [
+        "K1NGKONG",
+        "FNOP.K1NGKONG",
+        "ONIC K1NGKONG"
+      ]
     },
     "player_kelra": {
       "player_key": "player_kelra",
       "ign": "Kelra",
       "role": "GOLD",
-      "aliases": ["Kelra", "FNOP.Kelra", "ONIC Kelra"]
+      "aliases": [
+        "Kelra",
+        "FNOP.Kelra",
+        "ONIC Kelra"
+      ]
     },
     "player_superfrince": {
       "player_key": "player_superfrince",
       "ign": "Super Frince",
       "role": "MID",
-      "aliases": ["Super Frince", "ONIC.SuperFrince"]
+      "aliases": [
+        "Super Frince",
+        "ONIC.SuperFrince"
+      ]
     },
     "player_demonkite": {
       "player_key": "player_demonkite",
       "ign": "Demonkite",
       "role": "JGL",
-      "aliases": ["Demonkite", "RORA.Demonkite"]
+      "aliases": [
+        "Demonkite",
+        "RORA.Demonkite"
+      ]
     },
     "player_domengkite": {
       "player_key": "player_domengkite",
       "ign": "Domengkite",
       "role": "GOLD",
-      "aliases": ["Domengkite", "RORA.Domengkite"]
+      "aliases": [
+        "Domengkite",
+        "RORA.Domengkite"
+      ]
     },
     "player_ch4knu": {
       "player_key": "player_ch4knu",
       "ign": "Ch4knu",
       "role": "ROAM",
-      "aliases": ["Ch4knu", "OMG.Ch4knu"]
+      "aliases": [
+        "Ch4knu",
+        "OMG.Ch4knu"
+      ]
     },
     "player_faviannn": {
       "player_key": "player_faviannn",
       "ign": "Faviannn",
       "role": "JGL",
-      "aliases": ["Faviannn", "TLID.Faviannn"]
+      "aliases": [
+        "Faviannn",
+        "TLID.Faviannn"
+      ]
     },
     "player_aeronnshikii": {
       "player_key": "player_aeronnshikii",
       "ign": "AeronnShikii",
       "role": "GOLD",
-      "aliases": ["AeronnShikii", "TLID.AeronnShikii"]
+      "aliases": [
+        "AeronnShikii",
+        "TLID.AeronnShikii"
+      ]
     },
     "player_skylar": {
       "player_key": "player_skylar",
       "ign": "Skylar",
       "role": "GOLD",
-      "aliases": ["Skylar", "RRQ.Skylar"]
+      "aliases": [
+        "Skylar",
+        "RRQ.Skylar"
+      ]
     },
     "player_sutsuzjin": {
       "player_key": "player_sutsuzjin",
       "ign": "Sutsujin",
       "role": "JGL",
-      "aliases": ["Sutsujin", "RRQ.Sutsujin"]
+      "aliases": [
+        "Sutsujin",
+        "RRQ.Sutsujin"
+      ]
     },
     "player_sekys": {
       "player_key": "player_sekys",
       "ign": "Sekys",
       "role": "JGL",
-      "aliases": ["Sekys", "SRG.Sekys"]
+      "aliases": [
+        "Sekys",
+        "SRG.Sekys"
+      ]
     },
     "player_innocent": {
       "player_key": "player_innocent",
       "ign": "Innocent",
       "role": "GOLD",
-      "aliases": ["Innocent", "SRG.Innocent"]
+      "aliases": [
+        "Innocent",
+        "SRG.Innocent"
+      ]
+    },
+    "player_vanta": {
+      "player_key": "player_vanta",
+      "ign": "Vanta",
+      "role": "EXP",
+      "aliases": [
+        "Vanta",
+        "TLPH.Vanta"
+      ],
+      "fictional": true
+    },
+    "player_halcyon": {
+      "player_key": "player_halcyon",
+      "ign": "Halcyon",
+      "role": "ROAM",
+      "aliases": [
+        "Halcyon",
+        "TLPH.Halcyon"
+      ],
+      "fictional": true
+    },
+    "player_brask": {
+      "player_key": "player_brask",
+      "ign": "Brask",
+      "role": "EXP",
+      "aliases": [
+        "Brask",
+        "ONIC.Brask"
+      ],
+      "fictional": true
+    },
+    "player_mirelle": {
+      "player_key": "player_mirelle",
+      "ign": "Mirelle",
+      "role": "ROAM",
+      "aliases": [
+        "Mirelle",
+        "ONIC.Mirelle"
+      ],
+      "fictional": true
+    },
+    "player_tavros": {
+      "player_key": "player_tavros",
+      "ign": "Tavros",
+      "role": "EXP",
+      "aliases": [
+        "Tavros",
+        "SRG.Tavros"
+      ],
+      "fictional": true
+    },
+    "player_quill": {
+      "player_key": "player_quill",
+      "ign": "Quill",
+      "role": "MID",
+      "aliases": [
+        "Quill",
+        "SRG.Quill"
+      ],
+      "fictional": true
+    },
+    "player_ostra": {
+      "player_key": "player_ostra",
+      "ign": "Ostra",
+      "role": "ROAM",
+      "aliases": [
+        "Ostra",
+        "SRG.Ostra"
+      ],
+      "fictional": true
+    },
+    "player_kaewta": {
+      "player_key": "player_kaewta",
+      "ign": "Kaewta",
+      "role": "EXP",
+      "aliases": [
+        "Kaewta",
+        "BKN.Kaewta"
+      ],
+      "fictional": true
+    },
+    "player_rattan": {
+      "player_key": "player_rattan",
+      "ign": "Rattan",
+      "role": "JGL",
+      "aliases": [
+        "Rattan",
+        "BKN.Rattan"
+      ],
+      "fictional": true
+    },
+    "player_suriya": {
+      "player_key": "player_suriya",
+      "ign": "Suriya",
+      "role": "MID",
+      "aliases": [
+        "Suriya",
+        "BKN.Suriya"
+      ],
+      "fictional": true
+    },
+    "player_pimmy": {
+      "player_key": "player_pimmy",
+      "ign": "Pimmy",
+      "role": "GOLD",
+      "aliases": [
+        "Pimmy",
+        "BKN.Pimmy"
+      ],
+      "fictional": true
+    },
+    "player_nakrob": {
+      "player_key": "player_nakrob",
+      "ign": "Nakrob",
+      "role": "ROAM",
+      "aliases": [
+        "Nakrob",
+        "BKN.Nakrob"
+      ],
+      "fictional": true
+    },
+    "player_chaiyo": {
+      "player_key": "player_chaiyo",
+      "ign": "Chaiyo",
+      "role": "EXP",
+      "aliases": [
+        "Chaiyo",
+        "LNP.Chaiyo"
+      ],
+      "fictional": true
+    },
+    "player_dao": {
+      "player_key": "player_dao",
+      "ign": "Dao",
+      "role": "JGL",
+      "aliases": [
+        "Dao",
+        "LNP.Dao"
+      ],
+      "fictional": true
+    },
+    "player_manee": {
+      "player_key": "player_manee",
+      "ign": "Manee",
+      "role": "MID",
+      "aliases": [
+        "Manee",
+        "LNP.Manee"
+      ],
+      "fictional": true
+    },
+    "player_thanwa": {
+      "player_key": "player_thanwa",
+      "ign": "Thanwa",
+      "role": "GOLD",
+      "aliases": [
+        "Thanwa",
+        "LNP.Thanwa"
+      ],
+      "fictional": true
+    },
+    "player_boonma": {
+      "player_key": "player_boonma",
+      "ign": "Boonma",
+      "role": "ROAM",
+      "aliases": [
+        "Boonma",
+        "LNP.Boonma"
+      ],
+      "fictional": true
     }
   }
 }

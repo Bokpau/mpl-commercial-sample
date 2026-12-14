@@ -1,33 +1,82 @@
 {
   "known_regions": [
-    { "id": "mpl-ph", "label": "MPL PH S17", "scope": "regional" },
-    { "id": "mpl-id", "label": "MPL ID S17", "scope": "regional" },
-    { "id": "msc-2026", "label": "MSC 2026", "scope": "international" }
+    { "id": "mpl-ph", "label": "MPL PH S17", "scope": "regional", "live_exclusive_tenants": ["org_ph_league", "org_ph_broadcast"] },
+    { "id": "mpl-id", "label": "MPL ID S17", "scope": "regional", "live_exclusive_tenants": [] },
+    { "id": "msl-th", "label": "MSL Thailand (sample)", "scope": "regional", "live_exclusive_tenants": [] },
+    { "id": "msc-2026", "label": "MSC 2026", "scope": "international", "live_exclusive_tenants": [] }
   ],
   "tenants": [
     {
-      "tenant_id": "org_ph_data",
-      "name": "PH Analyst Desk (Data Only)",
-      "tier": "Regional Data",
-      "api_key": "demo_ph_data_only",
+      "tenant_id": "org_ph_league",
+      "name": "MPL PH League Office",
+      "tier": "League Data Partner",
+      "api_key": "demo_ph_league",
       "regions": ["mpl-ph"],
-      "modules": ["data"]
+      "modules": ["data", "timeline", "live", "export", "replay", "producer"],
+      "limits": { "requests_per_day": null, "release_delay_sec": 0, "attribution": null }
     },
     {
       "tenant_id": "org_ph_broadcast",
       "name": "MPL PH Broadcast Desk",
-      "tier": "Regional Broadcast Pack",
+      "tier": "Broadcast Live",
       "api_key": "demo_ph_producer",
       "regions": ["mpl-ph"],
-      "modules": ["data", "producer"]
+      "modules": ["data", "timeline", "live", "replay", "producer"],
+      "limits": { "requests_per_day": null, "release_delay_sec": 0, "attribution": null }
+    },
+    {
+      "tenant_id": "org_ph_data",
+      "name": "PH Analyst Desk",
+      "tier": "Regional Data",
+      "api_key": "demo_ph_data_only",
+      "regions": ["mpl-ph"],
+      "modules": ["data", "timeline"],
+      "limits": { "requests_per_day": 5000, "release_delay_sec": 0, "attribution": null }
+    },
+    {
+      "tenant_id": "org_team_scout",
+      "name": "Pro Team Analyst Room",
+      "tier": "Team Scouting",
+      "api_key": "demo_team_scout",
+      "regions": ["msl-th", "msc-2026"],
+      "modules": ["data", "timeline", "replay", "export"],
+      "limits": { "requests_per_day": 5000, "release_delay_sec": 0, "attribution": null }
+    },
+    {
+      "tenant_id": "org_creator",
+      "name": "Stats Creator Channel",
+      "tier": "Creator",
+      "api_key": "demo_creator",
+      "regions": ["mpl-ph", "msl-th"],
+      "modules": ["data", "timeline", "producer"],
+      "limits": { "requests_per_day": 500, "release_delay_sec": 900, "attribution": "Data by BOK MLBB Stats" }
+    },
+    {
+      "tenant_id": "org_raw_feed",
+      "name": "Esports Data Co.",
+      "tier": "Raw Feed",
+      "api_key": "demo_raw_feed",
+      "regions": ["mpl-ph", "mpl-id", "msl-th", "msc-2026"],
+      "modules": ["timeline", "export"],
+      "limits": { "requests_per_day": 20000, "release_delay_sec": 0, "attribution": "Data by BOK MLBB Stats" }
     },
     {
       "tenant_id": "org_global_pro",
-      "name": "Global Pro Org (All 3 Products)",
+      "name": "Global Pro Org",
       "tier": "Global All-Access",
       "api_key": "demo_global_full",
+      "regions": ["mpl-ph", "mpl-id", "msl-th", "msc-2026"],
+      "modules": ["data", "timeline", "live", "export", "replay", "producer"],
+      "limits": { "requests_per_day": null, "release_delay_sec": 0, "attribution": null }
+    },
+    {
+      "tenant_id": "bok_internal_admin",
+      "name": "BOK Internal (admin)",
+      "tier": "Internal",
+      "api_key": "demo_internal_admin",
       "regions": ["*"],
-      "modules": ["data", "producer", "replay"]
+      "modules": ["data", "timeline", "live", "export", "replay", "producer"],
+      "limits": { "requests_per_day": null, "release_delay_sec": 0, "attribution": null }
     }
   ]
 }

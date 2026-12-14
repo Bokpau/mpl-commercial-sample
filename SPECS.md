@@ -1,33 +1,32 @@
 # SPECS.md — Technical & Product Specification
 
-Version: `0.1.0` (Sample Reference Architecture)  
-Target Buyers: Pro teams & coaches, broadcast teams & league organizers, analysts/media/agencies.
+Version: `0.2.0` (Per-second rebuild — sample reference architecture)
+Target buyers: league organizers, broadcast production, pro teams & coaches, content creators, data companies.
 
 ---
 
 ## 1. System Architecture
 
 ```text
-┌─────────────────────────────┐      ┌──────────────────────────────────┐
-│  Product #1 & #3: Web App   │      │  Product #2: One-Folder Pack     │
-│  Next.js 15 (Port 3100)     │      │  stats-producer-pack/ (Local)    │
-│  - Regional Data Portal     │      │  - CLAUDE.md / AGENTS.md map     │
-│  - Gated Replay Studio UI   │      │  - rules/ + templates/           │
-│  - Server-side Proxy Route  │      │  - toolkit/pull.js (zero-install)│
-│    (holds tenant keys only) │      │  - Buyer's AI (Claude/AGY/GPT)   │
-└──────────────┬──────────────┘      └────────────────┬─────────────────┘
-               │ HTTP + x-api-key                     │ HTTP + x-api-key
-               ▼                                      ▼
-┌───────────────────────────────────────────────────────────────────────┐
-│                Shared Tenant-Scoped Backend (Port 4100)               │
-│  Gate (API key) -> Entitlement (module) -> Scope (region) -> Validate │
-│  -> Alias Resolution (Rule 0) -> game_seq Sort -> Compute -> JSON     │
-└──────────────────────────────────┬────────────────────────────────────┘
-                                   │ (Private — never exposed to buyers)
-                                   ▼
-┌───────────────────────────────────────────────────────────────────────┐
-│  Sample: backend/data/*.json   |   Prod: Supabase Postgres (xl + S17) │
-└───────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────┐  ┌──────────────────────────┐  ┌─────────────────────────────┐
+│ Buyer Portal (Next.js :3100) │  │ Broadcast Overlays        │  │ One-Folder Producer Pack    │
+│ - Per-Second / Live / Replay │  │ /overlay/<kind> (OBS/vMix)│  │ stats-producer-pack/        │
+│ - Standings / Players        │  │ SSE via short-lived token │  │ toolkit/pull.js (Node 18+)  │
+│ - Export + Usage             │  │                           │  │ Buyer's own AI tool         │
+│ Server-side proxy (tenant key)│ │                           │  │                             │
+└──────────────┬───────────────┘  └─────────────┬─────────────┘  └──────────────┬──────────────┘
+               │ HTTP + x-api-key               │ SSE + overlay_token           │ HTTP + x-api-key
+               ▼                                ▼                               ▼
+┌──────────────────────────────────────────────────────────────────────────────────────────────┐
+│                         Shared Tenant-Scoped Backend (Express :4100)                          │
+│ Gate → Limit → Module → Validate → Scope → Release time → Alias resolution (Rule 0)           │
+│ → game_seq sort → Compute (tables, per-second windows, metrics, live state) → JSON / CSV / SSE│
+└───────────────────────────────────────────┬──────────────────────────────────────────────────┘
+                                            │ private — never exposed to buyers
+                                            ▼
+┌──────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Sample: data/games.json + data/timelines/*.json (generated)  │  Prod: Supabase Postgres + per-second store + live ingest │
+└──────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -35,32 +34,58 @@ Target Buyers: Pro teams & coaches, broadcast teams & league organizers, analyst
 ## 2. Licensing & Tenant Schema
 
 ### 2.1 Entitlement Fields
-Every tenant license has two independent capability arrays:
-- `regions`: `string[]` — Allowed region slugs (`"mpl-ph"`, `"mpl-id"`, `"msc-2026"`, ...) or `["*"]` for Global All-Tournaments (including `region=all`).
-- `modules`: `string[]` — Subset of `["data", "producer", "replay"]`.
+- `regions`: `string[]` — explicit region ids (`"mpl-ph"`, `"mpl-id"`, `"msl-th"`, `"msc-2026"`). `["*"]` is reserved for internal keys.
+- `modules`: `string[]` — subset of `["data", "timeline", "live", "export", "replay", "producer"]`.
+- `limits`: `{ requests_per_day: int|null, release_delay_sec: int, attribution: string|null }`.
+- Region config (`known_regions[]`): `{ id, label, scope: "regional"|"international", live_exclusive_tenants: string[] }`.
 
 ### 2.2 Sample Registry (`backend/data/tenants.json`)
-| `tenant_id` | Tier | Demo Key (`x-api-key`) | `regions` | `modules` |
-|---|---|---|---|---|
-| `org_ph_data` | Regional Data | `demo_ph_data_only` | `["mpl-ph"]` | `["data"]` |
-| `org_ph_broadcast` | Regional Broadcast Pack | `demo_ph_producer` | `["mpl-ph"]` | `["data", "producer"]` |
-| `org_global_pro` | Global All-Access | `demo_global_full` | `["*"]` | `["data", "producer", "replay"]` |
+| `tenant_id` | Package | Demo key | `regions` | `modules` | `limits` |
+|---|---|---|---|---|---|
+| `org_ph_league` | League Data Partner | `demo_ph_league` | mpl-ph (live-exclusive) | all six | none |
+| `org_ph_broadcast` | Broadcast Live | `demo_ph_producer` | mpl-ph (live-exclusive) | data, timeline, live, replay, producer | none |
+| `org_ph_data` | Regional Data | `demo_ph_data_only` | mpl-ph | data, timeline | 5,000/day |
+| `org_team_scout` | Team Scouting | `demo_team_scout` | msl-th, msc-2026 | data, timeline, replay, export | 5,000/day |
+| `org_creator` | Creator | `demo_creator` | mpl-ph, msl-th | data, timeline, producer | 500/day, 900s (15 min) delay, attribution |
+| `org_raw_feed` | Raw Feed | `demo_raw_feed` | all four (explicit) | timeline, export | 20,000/day, attribution |
+| `org_global_pro` | Global All-Access | `demo_global_full` | all four (explicit) | all six | none |
+| `bok_internal_admin` | Internal | `demo_internal_admin` | `*` | all six | none |
 
 ### 2.3 Production Postgres Schema (For `mpl-ph-s17-backend`)
-When migrating to Supabase Postgres, never store plaintext API keys:
+Never store plaintext API keys:
 
 ```sql
 CREATE TABLE commercial_tenants (
-  tenant_id     TEXT PRIMARY KEY,
-  org_name      TEXT NOT NULL,
-  tier          TEXT NOT NULL,
-  key_prefix    TEXT NOT NULL,          -- e.g. 'mpl_live_8f2a' (for support display)
-  key_hash      TEXT NOT NULL UNIQUE,   -- SHA-256 or Argon2 hash of bearer key
-  regions       TEXT[] NOT NULL,        -- e.g. ARRAY['mpl-ph'] or ARRAY['*']
-  modules       TEXT[] NOT NULL,        -- e.g. ARRAY['data','producer']
-  expires_at    TIMESTAMPTZ,            -- NULL = active until revoked
-  revoked_at    TIMESTAMPTZ,
-  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+  tenant_id          TEXT PRIMARY KEY,
+  org_name           TEXT NOT NULL,
+  tier               TEXT NOT NULL,
+  key_prefix         TEXT NOT NULL,            -- e.g. 'mpl_live_8f2a' (support display)
+  key_hash           TEXT NOT NULL UNIQUE,     -- SHA-256 or Argon2 hash of bearer key
+  regions            TEXT[] NOT NULL,          -- explicit, e.g. ARRAY['msl-th']
+  modules            TEXT[] NOT NULL,          -- e.g. ARRAY['timeline','live']
+  requests_per_day   INTEGER,                  -- NULL = uncapped
+  release_delay_sec  INTEGER NOT NULL DEFAULT 0,
+  attribution        TEXT,
+  expires_at         TIMESTAMPTZ,              -- NULL = active until revoked
+  revoked_at         TIMESTAMPTZ,
+  created_at         TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE commercial_regions (
+  region_id              TEXT PRIMARY KEY,
+  label                  TEXT NOT NULL,
+  scope                  TEXT NOT NULL CHECK (scope IN ('regional','international')),
+  live_exclusive_tenants TEXT[] NOT NULL DEFAULT '{}'
+);
+
+CREATE TABLE commercial_usage (
+  id         BIGSERIAL PRIMARY KEY,
+  tenant_id  TEXT NOT NULL REFERENCES commercial_tenants(tenant_id),
+  at         TIMESTAMPTZ NOT NULL DEFAULT now(),
+  method     TEXT NOT NULL,
+  route      TEXT NOT NULL,
+  status     SMALLINT NOT NULL,
+  ms         INTEGER
 );
 ```
 
@@ -68,16 +93,20 @@ CREATE TABLE commercial_tenants (
 
 ## 3. Request Gate & Error Contract
 
-Every protected route MUST execute checks in this exact order (`backend/lib/auth.js`):
+Every protected route executes checks in this exact order (`backend/lib/auth.js` `requireTenant`, then `loadGame()` in `backend/index.js` for single-game routes):
 
-1. **Gate (Auth):** Read `x-api-key`. Missing or unknown → `401 UNAUTHORIZED`. (In prod, also reject if `revoked_at IS NOT NULL` or `expires_at < now()`.)
-2. **Entitlement (Module):** If route requires `module` and `!tenant.modules.includes(module)` → `403 MODULE_NOT_LICENSED`.
-3. **Validate (Params):** Reject missing/unknown `region`, invalid team aliases, or non-digit `battleId` → `400`. Never guess or silently repair bad input.
-4. **Scope (Region):**
-   - If `tenant.regions` includes `"*"` → allow any known region and `"all"`.
-   - Otherwise → `"all"` and any unlisted region return `403 REGION_NOT_LICENSED`.
-   - For single-entity routes (`/api/replay/:battleId`), look up the game's `region` and verify `isRegionAllowed(tenant, replay.region)` before returning any payload.
-5. **Compute & Respond:** Run server-side aggregation and return JSON (never raw DB rows or tenant keys).
+1. **Gate (Auth):** `x-api-key`, or a signed overlay token on `/api/live/:id/stream` only. Missing/unknown/expired → `401 UNAUTHORIZED`. (Prod: also `revoked_at`, `expires_at`.)
+2. **Limit:** `requests_per_day` reached → `429 RATE_LIMITED` (resets 00:00 UTC). Every authenticated request is metered.
+3. **Entitlement (Module):** module not on the licence → `403 MODULE_NOT_LICENSED`.
+4. **Validate (Params):** missing/unknown `region`, unknown team, non-digit `battleId`, bad window, unknown field, bad format or TTL → `400` (`MISSING_REGION`, `INVALID_REGION`, `INVALID_TEAM`, `INVALID_BATTLE_ID`, `INVALID_WINDOW`, `WINDOW_TOO_LARGE`, `INVALID_FIELDS`, `INVALID_FORMAT`, `INVALID_TTL`). Never guess or repair.
+5. **Scope (Region):**
+   - `region=<id>` must be on the licence; `region=licensed` = the licence's own regions; `region=all` only for `"*"` keys → otherwise `403 REGION_NOT_LICENSED`.
+   - Single-game routes look up the game's region first.
+   - Live routes also check `live_exclusive_tenants` → `403 LIVE_EXCLUSIVE`.
+6. **Release time (post-game routes):** game still in progress, or inside the plan's `release_delay_sec` → `403 EMBARGOED` with `reason` (`IN_PROGRESS` / `RELEASE_DELAY`) and `available_at`.
+7. **Compute & Respond:** server-side aggregation in the public schema; never raw DB rows, the internal format or tenant records.
+
+Not found: `404 GAME_NOT_FOUND` / `LIVE_GAME_NOT_FOUND`. Overlay token used on another game: `403 TOKEN_GAME_MISMATCH`.
 
 ---
 
@@ -85,70 +114,68 @@ Every protected route MUST execute checks in this exact order (`backend/lib/auth
 
 Base URL (sample): `http://127.0.0.1:4100`
 
-| Method & Path | Module | Region Check | Query / Params | Response Summary |
+| Method & Path | Module | Region check | Params | Response |
 |---|---|---|---|---|
-| `GET /health` | Public | None | — | `{ ok: true, service }` |
-| `GET /api/me` | Any valid key | None | — | `{ tenant_id, name, tier, regions, modules, known_regions }` (never returns key) |
-| `GET /api/standings` | `data` | Query `region` | `region=<slug\|all>` | Ranked teams sorted by match wins → game diff → game WR% |
-| `GET /api/players` | `data` | Query `region` | `region=<slug\|all>`, optional `team=<code\|alias>` | Ranked players with KDA, K/D/A, KP%, GPM, `small_sample_warning` (`games < 5`) |
-| `GET /api/producer/match-pack` | `producer` | Query `region` | `region`, `teamA`, `teamB` | Verified H2H summary, standings snapshot, top 3 players per team, sample-size flags |
-| `GET /api/replay/games` | `replay` | Query `region` | `region=<slug\|all>` | List of licensed games with available 1-second replay timelines |
-| `GET /api/replay/:battleId` | `replay` | Entity `replay.region` | `battleId` (`/^\d{6,20}$/`) | Full 1s keyframes, `gold_diff`, unit coordinates, `macro_findings`, `vod_url` |
+| `GET /health` | public | — | — | `{ ok, service }` |
+| `GET /api/me` | any key | — | — | tenant, regions, modules, limits, known regions with `live_allowed` (never the key) |
+| `GET /api/me/usage` | any key | — | — | requests today, cap, remaining, release delay, attribution |
+| `GET /api/standings` | `data` | query | `region` | Ranked teams: match wins → game diff → game WR% |
+| `GET /api/players` | `data` | query | `region`, `team?` | KDA, K/D/A, KP%, GPM, `small_sample_warning` |
+| `GET /api/producer/match-pack` | `producer` | query | `region`, `teamA`, `teamB` | H2H, standings snapshot, top players, sample flags |
+| `GET /api/timeline/games` | `timeline` | query | `region` | Final games with per-second data |
+| `GET /api/timeline/:battleId` | `timeline` | game | `from?`, `to?`, `step?`, `fields?` | `timeline-v1` window (≤ 1,200 frames) |
+| `GET /api/metrics/game/:battleId` | `timeline` | game | — | `metrics-v1`: kills, first blood, turtles, lords, towers, gold/XP diff per minute, teamfights, ganks, comeback, players at 5/10 min |
+| `GET /api/metrics/teams` | `timeline` | query | `region` | Per team: avg first turtle, turtle/lord control %, teamfight W%, GD@10, first-blood %, comebacks, ganks/game |
+| `GET /api/live/games` | `live` | query | `region` | Live games with `live_allowed` |
+| `GET /api/live/:battleId/state` | `live` | game + exclusivity | — | Current second: scoreboard, objectives, 10 players, recent events |
+| `GET /api/live/:battleId/stream` | `live` | game + exclusivity | `overlay_token?` | SSE: `init` (state + gold history), `tick` every second, `expired` |
+| `POST /api/live/overlay-token` | `live` | game + exclusivity | `{ battle_id, ttl_sec? }` (60–43200) | `{ overlay_token, expires_at, overlay_kinds }` |
+| `GET /api/export/games` | `export` | query | `region` | Exportable games |
+| `GET /api/export/:battleId` | `export` | game | `format=json\|csv` | Full game in `timeline-v1`; `X-Schema-Version`, `X-Data-License`, `X-Attribution` |
+| `GET /api/replay/games` | `replay` | query | `region` | Replay-ready games |
+| `GET /api/replay/:battleId` | `replay` | game | — | Full per-second window + `macro_findings` |
+
+The public per-second schema is specified in [`docs/timeline-schema-v1.md`](./docs/timeline-schema-v1.md).
 
 ---
 
 ## 5. Data Integrity Specifications
 
-1. **Identity Rule 0 (`backend/lib/stats.js`):**
-   - Build normalized maps from `aliases.json` (`alias.toLowerCase() -> team_key / player_key`).
-   - Resolve raw game fields (`blue_team_raw`, `red_team_raw`, `winner_raw`, `ign_raw`) **before** aggregating.
-   - Attach display codes and current IGNs **after** aggregation.
-2. **Regional vs. International Team Codes (Rule 9):**
-   - Regional scopes (`mpl-ph`, `mpl-id`) display `regional_code` (e.g. `ONIC`).
-   - International / combined scopes (`msc-2026`, `all`) display `intl_code` (e.g. `ONIC PH`).
-3. **Chronological Ordering:**
-   - Sort all games by ascending integer `game_seq = YYYYMMDD * 100000 + match_no * 100 + game_no`.
-4. **Stat Formulas:**
-   - `kda = (kills + assists) / Math.max(deaths, 1)` (2 decimal places).
-   - `gpm = Math.round((total_gold / total_duration_sec) * 60)`.
-   - `small_sample_warning = games < 5`.
+1. **Identity Rule 0:** raw `ign_raw` / `team_raw` in box scores and timelines resolve through `aliases.json` before any aggregation; an unresolvable alias in a timeline stops the backend from starting.
+2. **Rule 9:** regional scopes show `regional_code`; international regions and combined scopes (`licensed`, `all`) show `intl_code`.
+3. **Ordering:** all games sort by `game_seq = YYYYMMDD * 100000 + match_no * 100 + game_no`.
+4. **Box scores match timelines:** generated games write their box score from the same simulation (kills, deaths, assists, final gold), and `npm run smoke` asserts it.
+5. **Stat formulas:** `kda = (K + A) / max(D, 1)`; `gpm = round(gold / duration_sec * 60)`; `small_sample_warning = games < 5`. Per-second metric definitions: `rules/stats-rules.md` §5-9.
 
 ---
 
 ## 6. Product Specifications
 
-### 6.1 Product #1 — Regional Web Portal (`frontend/`)
-- **Proxy security (`app/api/proxy/[...path]/route.js`):**
-  - Strictly allowlists only `me`, `standings`, `players`, `producer/match-pack`, `replay/games`, `replay/<digits>`.
-  - Resolves tenant API key server-side only (zero `NEXT_PUBLIC_` secrets).
-  - Sets `Cache-Control: no-store, private` on every response so edge caches never leak one tenant's data to another.
-- **UI & Accessibility (`app/globals.css`, `PortalApp.jsx`):**
-  - Editorial sports almanac surfaces (`#0F0F1A`, `#14141F`, `#1B1B2B`), 1px solid borders, no blur/glow/gradient chrome.
-  - Gold `#FFD700` reserved strictly for active state, `#1` leader, and active sort arrow.
-  - `tabular-nums` on every numeric cell; paired alignment classes (`align-r` for numbers, `align-l` for labels) on both `<th>` and `<td>`.
-  - Sticky headers + frozen `#` and entity columns inside keyboard-scrollable `tabIndex={0}` `role="region"` wrappers; team/player names never clipped (`no text-overflow: ellipsis`).
-  - Semantic `role="tablist"` with `::after` `border-block-end` active indicator (works in forced-colors mode).
+### 6.1 Buyer Portal (`frontend/`)
+- Proxy allowlists every backend path, maps the demo profile to a tenant key server-side, passes CSV and licence headers through, and sets `Cache-Control: no-store, private`.
+- Tabs: Per-Second Data (headline), Live + Overlays, Replay Studio, Standings, Players, Producer Pack, Export + Usage. Every locked feature renders the backend's `403`.
+- Gold-difference chart follows the dataviz rules (one axis, diverging sides, 2px line, recessive grid, crosshair tooltip with keyboard support, legend, table view; side colors validated).
 
-### 6.2 Product #2 — Sellable One-Folder Stats Producer (`stats-producer-pack/`)
-- **Delivery format:** Standalone zip/folder with `CLAUDE.md` + `AGENTS.md` symlink so Claude Code, Antigravity, and ChatGPT work cold.
-- **Zero-install CLI (`toolkit/pull.js`):** Uses Node 18+ built-in `fetch`; reads `MPL_API_URL` and `MPL_API_KEY` from buyer's local `.env`.
-- **Verification gate (`toolkit/check-ledger.js`):** Exits non-zero if `findings.md` is missing numbered claim rows or any row omits a `toolkit/pull.js` source command.
-- **AI token economics:** Buyers bring their own AI tool subscription; BOK pays $0 in LLM token costs.
+### 6.2 Broadcast Overlays (`frontend/app/overlay/[kind]`)
+- `gold-graph`, `objective-timers`, `networth`, `minimap`; transparent 1920×1080; fed by SSE through `app/api/overlay/stream`.
+- URL carries only a short-lived, single-game overlay token (default 4h); page sends `no-referrer`.
 
-### 6.3 Product #3 — Gated Replay Studio (`ReplayCanvas.jsx`)
-- **Web layer:** Authenticated via the same tenant key + `modules: ["replay"]` + game-level region check. Renders 2D 1-second minimap coordinates, timeline scrubber, server-computed macro findings, and freehand telestrator drawing canvas.
-- **Local desktop helper layer (production, per `replay_tool/WEB-MIGRATION-PLAN.md`):** Runs heavy `yt-dlp`, `ffmpeg`, and Python CV hero-ring jobs on the buyer's own Mac/Windows device via validated start → status → result local jobs.
+### 6.3 One-Folder Stats Producer (`stats-producer-pack/`)
+- `CLAUDE.md` + `AGENTS.md` symlink; rules include attribution and per-second metric wording.
+- `toolkit/pull.js` (zero-install) covers every module, including `metrics game|teams`, `timeline`, `live`, `export --out`.
+- `toolkit/check-ledger.js` blocks unverified numbers; examples: `work/example-ph-pack`, `work/example-per-second-story`.
+
+### 6.4 Live simulator (`backend/lib/live.js`)
+- Loops each `live_sim` game on a wall clock (`LIVE_SPEED`, `LIVE_START_SEC`), holds the final state 30s, restarts.
+- Post-game access to a live game opens after its last completed run plus the plan's release delay.
 
 ---
 
 ## 7. Verification Checklist (Definition of Done)
 
 - [x] `AGENTS.md` symlinks valid at root and inside `stats-producer-pack/`.
-- [x] Backend rejects missing/invalid keys with `401`.
-- [x] Backend rejects unlicensed regions (`mpl-id`, `all` for PH tenant) with `403 REGION_NOT_LICENSED`.
-- [x] Backend rejects unlicensed modules (`producer`, `replay`) with `403 MODULE_NOT_LICENSED`.
-- [x] Backend rejects malformed `battleId` with `400 INVALID_BATTLE_ID`.
-- [x] Raw aliases (`Echo`, `Fnatic ONIC PH`, `ECHO KarlTzy`) merge cleanly into canonical keys.
+- [x] `npm run generate` is deterministic (byte-identical output on re-run).
+- [x] `npm run smoke` passes: every timeline has 10 players × (duration + 1) seconds; box scores match timelines; `401`, `429`, `403 MODULE_NOT_LICENSED`, `403 REGION_NOT_LICENSED`, `403 LIVE_EXCLUSIVE`, `403 EMBARGOED`, `403 TOKEN_GAME_MISMATCH`, `400` validation codes; downsampling sizes; CSV row count; SSE `init` + `tick`; expired/tampered overlay tokens rejected.
 - [x] `stats-producer-pack/toolkit/pull.js` works with zero `npm install` and respects `403` scopes.
-- [x] `stats-producer-pack/toolkit/check-ledger.js work/example-ph-pack` passes with exact backend numbers.
+- [x] `check-ledger.js` passes on both example work folders with exact backend numbers.
 - [x] `cd frontend && npm run build` passes with zero errors and zero warnings.

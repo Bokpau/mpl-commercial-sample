@@ -1,94 +1,108 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import ReplayCanvas from './ReplayCanvas';
+import PerSecondTab from './PerSecondTab';
+import LiveTab from './LiveTab';
+import ExportTab from './ExportTab';
+import { fmtDur } from '../lib/format';
 
+// One demo buyer per package (see COMMERCIAL-BLUEPRINT.md). Keys stay server-side in the proxy.
 const PROFILES = [
-  { id: 'ph_data', label: 'Buyer 1: PH Data Only' },
-  { id: 'ph_producer', label: 'Buyer 2: PH Broadcast Desk' },
-  { id: 'global_full', label: 'Buyer 3: Global Pro Org (All 3)' }
+  { id: 'ph_league', label: 'League Partner (PH)' },
+  { id: 'ph_producer', label: 'Broadcast Live (PH)' },
+  { id: 'ph_data', label: 'Regional Data (PH)' },
+  { id: 'team_scout', label: 'Team Scouting (TH + MSC)' },
+  { id: 'creator', label: 'Creator (PH + TH)' },
+  { id: 'raw_feed', label: 'Raw Feed (all)' },
+  { id: 'global_full', label: 'Global All-Access' }
 ];
 
 const REGIONS = [
   { id: 'mpl-ph', label: 'MPL PH S17' },
   { id: 'mpl-id', label: 'MPL ID S17' },
+  { id: 'msl-th', label: 'MSL Thailand (sample)' },
   { id: 'msc-2026', label: 'MSC 2026' },
-  { id: 'all', label: 'All Tournaments' }
+  { id: 'licensed', label: 'All my regions' }
 ];
 
 const TABS = [
-  { id: 'standings', label: '1. Standings (Data)' },
-  { id: 'players', label: '1. Players (Data)' },
-  { id: 'producer', label: '2. Stats Producer Pack' },
-  { id: 'replay', label: '3. Replay Studio' }
+  { id: 'per-second', label: 'Per-Second Data' },
+  { id: 'live', label: 'Live + Overlays' },
+  { id: 'replay', label: 'Replay Studio' },
+  { id: 'standings', label: 'Standings' },
+  { id: 'players', label: 'Players' },
+  { id: 'producer', label: 'Producer Pack' },
+  { id: 'export', label: 'Export + Usage' }
 ];
 
-function fmtDur(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return `${m}:${String(s).padStart(2, '0')}`;
-}
+const MATCHUPS = {
+  'mpl-ph': ['TLPH', 'ONIC'],
+  'msl-th': ['BKN', 'LNP'],
+  'msc-2026': ['TLPH', 'SRG'],
+  'mpl-id': ['TLID', 'RRQ'],
+  licensed: ['TLPH', 'ONIC']
+};
 
 export default function PortalApp() {
-  const [profile, setProfile] = useState('ph_data');
+  const [profile, setProfile] = useState('ph_league');
   const [region, setRegion] = useState('mpl-ph');
-  const [activeTab, setActiveTab] = useState('standings');
+  const [activeTab, setActiveTab] = useState('per-second');
   const [playerSort, setPlayerSort] = useState({ key: 'kda', dir: 'desc' });
 
   const [me, setMe] = useState(null);
   const [standingsRes, setStandingsRes] = useState(null);
   const [playersRes, setPlayersRes] = useState(null);
   const [producerRes, setProducerRes] = useState(null);
-  const [replayListRes, setReplayListRes] = useState(null);
-  const [selectedReplay, setSelectedReplay] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  async function apiGet(path) {
-    const res = await fetch(`/api/proxy/${path}`, {
-      headers: { 'x-demo-tenant': profile },
-      cache: 'no-store'
-    });
-    const body = await res.json();
-    return { ok: res.ok, status: res.status, body };
-  }
+  const apiGet = useCallback(
+    async (path) => {
+      const res = await fetch(`/api/proxy/${path}`, { headers: { 'x-demo-tenant': profile }, cache: 'no-store' });
+      const body = await res.json();
+      return { ok: res.ok, status: res.status, body };
+    },
+    [profile]
+  );
+
+  const apiPost = useCallback(
+    async (path, payload) => {
+      const res = await fetch(`/api/proxy/${path}`, {
+        method: 'POST',
+        headers: { 'x-demo-tenant': profile, 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+        cache: 'no-store'
+      });
+      const body = await res.json();
+      return { ok: res.ok, status: res.status, body };
+    },
+    [profile]
+  );
 
   useEffect(() => {
     let cancelled = false;
-    async function load() {
+    (async () => {
       setLoading(true);
-      const [meR, stR, plR, prR, rpR] = await Promise.all([
-        apiGet('me'),
-        apiGet(`standings?region=${encodeURIComponent(region)}`),
-        apiGet(`players?region=${encodeURIComponent(region)}`),
-        apiGet(`producer/match-pack?region=${encodeURIComponent(region)}&teamA=TLPH&teamB=ONIC`),
-        apiGet(`replay/games?region=${encodeURIComponent(region)}`)
-      ]);
-      if (cancelled) return;
-      setMe(meR.ok ? meR.body : null);
-      setStandingsRes(stR);
-      setPlayersRes(plR);
-      setProducerRes(prR);
-      setReplayListRes(rpR);
-
-      if (rpR.ok && rpR.body.games?.length) {
-        const firstId = rpR.body.games[0].battle_id;
-        const detail = await apiGet(`replay/${firstId}`);
-        if (!cancelled) setSelectedReplay(detail.ok ? detail.body : null);
-      } else {
-        setSelectedReplay(null);
+      const meR = await apiGet('me');
+      if (!cancelled) setMe(meR.ok ? meR.body : null);
+      const q = `region=${encodeURIComponent(region)}`;
+      if (activeTab === 'standings') {
+        const r = await apiGet(`standings?${q}`);
+        if (!cancelled) setStandingsRes(r);
+      } else if (activeTab === 'players') {
+        const r = await apiGet(`players?${q}`);
+        if (!cancelled) setPlayersRes(r);
+      } else if (activeTab === 'producer') {
+        const [a, b] = MATCHUPS[region] || MATCHUPS.licensed;
+        const r = await apiGet(`producer/match-pack?${q}&teamA=${a}&teamB=${b}`);
+        if (!cancelled) setProducerRes(r);
       }
-      setLoading(false);
-    }
-    load();
+      if (!cancelled) setLoading(false);
+    })();
     return () => {
       cancelled = true;
     };
-  }, [profile, region]);
-
-  async function selectReplayGame(battleId) {
-    const detail = await apiGet(`replay/${battleId}`);
-    if (detail.ok) setSelectedReplay(detail.body);
-  }
+  }, [apiGet, region, activeTab]);
 
   const sortedPlayers = useMemo(() => {
     const list = playersRes?.ok ? [...playersRes.body.players] : [];
@@ -128,7 +142,7 @@ export default function PortalApp() {
         </h3>
         <p style={{ margin: '0 0 8px' }}>{res.body?.message}</p>
         <p className="mono" style={{ margin: 0, color: 'var(--muted)' }}>
-          Enforced server-side in backend/lib/auth.js. Switch to Buyer 2 or Buyer 3 above to test upgrade entitlements.
+          Enforced server-side in backend/lib/auth.js. Switch the demo buyer above to see what each package unlocks.
         </p>
       </div>
     );
@@ -138,13 +152,13 @@ export default function PortalApp() {
     <div className="page-shell">
       <header className="topbar">
         <div>
-          <h1 className="brand-title">MPL Commercial Platform — Sample</h1>
+          <h1 className="brand-title">MLBB Per-Second Data Service — Sample</h1>
           <p className="brand-sub">
-            One backend · One tenant key · Region-scoped Data (#1) + One-Folder Producer (#2) + Replay Studio (#3)
+            Every second of every pro game, for any region · One backend · One licence key per buyer · Live, post-game, export
           </p>
         </div>
 
-        <div className="controls-row" aria-label="Demo Buyer Switcher">
+        <div className="controls-row" role="group" aria-label="Demo buyer switcher">
           {PROFILES.map((p) => (
             <button
               key={p.id}
@@ -167,9 +181,11 @@ export default function PortalApp() {
             {me && (
               <>
                 <span className="badge badge-on">
-                  Regions: {me.regions.includes('*') ? 'GLOBAL (*)' : me.regions.join(', ')}
+                  Regions: {me.regions.includes('*') ? 'ALL (internal)' : me.regions.join(', ')}
                 </span>
-                {['data', 'producer', 'replay'].map((mod) => (
+                {me.limits?.release_delay_sec ? <span className="badge badge-warn">Post-game delay {Math.round(me.limits.release_delay_sec / 60)} min</span> : null}
+                {me.limits?.requests_per_day ? <span className="badge">Cap {me.limits.requests_per_day}/day</span> : null}
+                {(me.all_modules || []).map((mod) => (
                   <span
                     key={mod}
                     className={`badge ${me.modules.includes(mod) ? 'badge-on' : 'badge-off'}`}
@@ -402,9 +418,10 @@ export default function PortalApp() {
                     </p>
                     <pre className="code-block">
 {`cd stats-producer-pack
-node toolkit/pull.js match-pack \\
-  --region ${region} --teamA TLPH --teamB ONIC
-node toolkit/check-ledger.js work/example-ph-pack`}
+node toolkit/pull.js metrics teams --region ${region}
+node toolkit/pull.js match-pack --region ${region} \\
+  --teamA ${(MATCHUPS[region] || MATCHUPS.licensed)[0]} --teamB ${(MATCHUPS[region] || MATCHUPS.licensed)[1]}
+node toolkit/check-ledger.js work/example-per-second-story`}
                     </pre>
                   </div>
                 </section>
@@ -412,7 +429,7 @@ node toolkit/check-ledger.js work/example-ph-pack`}
               <div className="col-7">
                 <section className="panel">
                   <div className="panel-header">
-                    <h2 className="panel-title">Live API Output — TLPH vs ONIC Match Pack</h2>
+                    <h2 className="panel-title">API Output — {(MATCHUPS[region] || MATCHUPS.licensed).join(' vs ')} Match Pack</h2>
                     <span className="mono" style={{ color: 'var(--muted)' }}>
                       GET /api/producer/match-pack
                     </span>
@@ -429,40 +446,73 @@ node toolkit/check-ledger.js work/example-ph-pack`}
         )}
       </div>
 
-      {/* TAB 4: REPLAY STUDIO */}
-      <div role="tabpanel" aria-labelledby="tab-replay" hidden={activeTab !== 'replay'}>
-        {activeTab === 'replay' && (
-          replayListRes && !replayListRes.ok ? (
-            renderGateError(replayListRes, 'Replay Tool Module')
-          ) : (
-            <div>
-              <section className="panel" style={{ marginBottom: 16 }}>
-                <div className="panel-header">
-                  <h2 className="panel-title">Licensed Replays ({region.toUpperCase()})</h2>
-                  <div className="controls-row">
-                    {(replayListRes?.body?.games || []).map((g) => (
-                      <button
-                        key={g.battle_id}
-                        type="button"
-                        className={`btn ${selectedReplay?.battle_id === g.battle_id ? 'btn-active' : ''}`}
-                        onClick={() => selectReplayGame(g.battle_id)}
-                      >
-                        {g.tournament}: {g.blue_team} vs {g.red_team} ({g.battle_id})
-                      </button>
-                    ))}
-                    {!(replayListRes?.body?.games || []).length && (
-                      <span className="mono" style={{ color: 'var(--muted)' }}>
-                        No sample replay keyframes in {region} — try MPL PH S17, MSC 2026, or All Tournaments.
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </section>
-              {selectedReplay && <ReplayCanvas replay={selectedReplay} />}
-            </div>
-          )
-        )}
+      {/* PER-SECOND (headline product) */}
+      <div role="tabpanel" aria-labelledby="tab-per-second" hidden={activeTab !== 'per-second'}>
+        {activeTab === 'per-second' && <PerSecondTab key={profile} apiGet={apiGet} region={region} renderGateError={renderGateError} />}
       </div>
+
+      {/* LIVE + OVERLAYS */}
+      <div role="tabpanel" aria-labelledby="tab-live" hidden={activeTab !== 'live'}>
+        {activeTab === 'live' && <LiveTab key={profile} apiGet={apiGet} apiPost={apiPost} region={region} renderGateError={renderGateError} />}
+      </div>
+
+      {/* REPLAY STUDIO */}
+      <div role="tabpanel" aria-labelledby="tab-replay" hidden={activeTab !== 'replay'}>
+        {activeTab === 'replay' && <ReplayTab key={profile} apiGet={apiGet} region={region} renderGateError={renderGateError} />}
+      </div>
+
+      {/* EXPORT + USAGE */}
+      <div role="tabpanel" aria-labelledby="tab-export" hidden={activeTab !== 'export'}>
+        {activeTab === 'export' && <ExportTab key={profile} apiGet={apiGet} profile={profile} region={region} renderGateError={renderGateError} />}
+      </div>
+    </div>
+  );
+}
+
+function ReplayTab({ apiGet, region, renderGateError }) {
+  const [list, setList] = useState(null);
+  const [replay, setReplay] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const l = await apiGet(`replay/games?region=${encodeURIComponent(region)}`);
+      if (cancelled) return;
+      setList(l);
+      setReplay(null);
+      if (l.ok && l.body.games.length) {
+        const d = await apiGet(`replay/${l.body.games[l.body.games.length - 1].battle_id}`);
+        if (!cancelled) setReplay(d);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [apiGet, region]);
+
+  async function select(battleId) {
+    setReplay(await apiGet(`replay/${battleId}`));
+  }
+
+  if (list && !list.ok) return renderGateError(list, 'Replay Studio');
+  const games = list?.body?.games || [];
+  return (
+    <div>
+      <section className="panel" style={{ marginBottom: 16 }}>
+        <div className="panel-header">
+          <h2 className="panel-title">Replay Studio ({region.toUpperCase()})</h2>
+          <div className="controls-row">
+            {games.map((g) => (
+              <button key={g.battle_id} type="button" className={`btn ${replay?.body?.game?.battle_id === g.battle_id ? 'btn-active' : ''}`} onClick={() => select(g.battle_id)}>
+                {g.blue_team} vs {g.red_team} · G{g.game_no}
+              </button>
+            ))}
+            {list && !games.length && <span className="mono" style={{ color: 'var(--muted)' }}>No per-second games in {region}.</span>}
+          </div>
+        </div>
+      </section>
+      {replay && !replay.ok && renderGateError(replay, 'Replay')}
+      {replay?.ok && <ReplayCanvas replay={replay.body} />}
     </div>
   );
 }
