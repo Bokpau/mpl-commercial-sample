@@ -118,7 +118,7 @@ async function run() {
   check('404 GAME_NOT_FOUND', (await get('/api/timeline/999999999', 'demo_global_full')).status === 404);
 
   // --- 4. Scope ---
-  const r3 = await get('/api/standings?region=mpl-th', 'demo_ph_data_only');
+  const r3 = await get('/api/standings?region=msl-th', 'demo_ph_data_only');
   check('403 REGION_NOT_LICENSED (PH key -> TH)', r3.status === 403 && r3.body.error === 'REGION_NOT_LICENSED');
   const r4 = await get('/api/standings?region=all', 'demo_global_full');
   check('403 region=all reserved for internal keys', r4.status === 403 && r4.body.error === 'REGION_NOT_LICENSED');
@@ -126,7 +126,7 @@ async function run() {
   const r5 = await get('/api/timeline/202604180601', 'demo_ph_league');
   check('403 REGION_NOT_LICENSED on single game (PH key -> TH game)', r5.status === 403 && r5.body.error === 'REGION_NOT_LICENSED');
   const lic = await get('/api/standings?region=licensed', 'demo_creator');
-  check('region=licensed returns union of licence', lic.status === 200 && lic.body.meta.region_list.join() === 'mpl-ph,mpl-th');
+  check('region=licensed returns union of licence', lic.status === 200 && lic.body.meta.region_list.join() === 'mpl-ph,msl-th');
   check('Rule 9: combined scope shows intl codes', lic.body.standings.some((s) => s.team_code === 'ONIC PH'));
   const reg = await get('/api/standings?region=mpl-ph', 'demo_ph_data_only');
   check('Rule 9: regional scope shows regional codes', reg.body.standings.some((s) => s.team_code === 'ONIC'));
@@ -140,7 +140,7 @@ async function run() {
   const m = await get('/api/metrics/game/202604190102', 'demo_ph_data_only');
   check('game metrics: comeback detected in comeback game', m.status === 200 && m.body.comeback.is_comeback === true);
   check('game metrics: teamfights + first blood present', m.body.teamfights?.count > 0 && Boolean(m.body.first_blood));
-  const tm = await get('/api/metrics/teams?region=mpl-th', 'demo_team_scout');
+  const tm = await get('/api/metrics/teams?region=msl-th', 'demo_team_scout');
   check('team metrics: TH teams with small-sample flag', tm.status === 200 && tm.body.teams.length === 2 && tm.body.teams.every((t) => t.small_sample_warning));
 
   // --- 6. Export ---
@@ -185,11 +185,11 @@ async function run() {
   const e3 = await get('/api/timeline/202604250601', 'demo_creator');
   check('403 EMBARGOED RELEASE_DELAY for creator plan', e3.status === 403 && e3.body.reason === 'RELEASE_DELAY' && Boolean(e3.body.available_at));
 
-  // --- 9. Usage + daily cap (creator: 200/day) ---
+  // --- 9. Usage + daily cap (creator: 500/day) ---
   const u = await get('/api/me/usage', 'demo_creator');
-  check('usage endpoint shows cap + attribution', u.status === 200 && u.body.requests_per_day === 200 && u.body.attribution_required === 'Data by BOK MLBB Stats');
+  check('usage endpoint shows cap + attribution', u.status === 200 && u.body.requests_per_day === 500 && u.body.attribution_required === 'Data by BOK MLBB Stats');
   let hit429 = null;
-  for (let i = 0; i < 210; i++) {
+  for (let i = 0; i < 510; i++) {
     const r = await get('/api/me', 'demo_creator');
     if (r.status === 429) {
       hit429 = r;

@@ -34,7 +34,7 @@ Target buyers: league organizers, broadcast production, pro teams & coaches, con
 ## 2. Licensing & Tenant Schema
 
 ### 2.1 Entitlement Fields
-- `regions`: `string[]` — explicit region ids (`"mpl-ph"`, `"mpl-id"`, `"mpl-th"`, `"msc-2026"`). `["*"]` is reserved for internal keys.
+- `regions`: `string[]` — explicit region ids (`"mpl-ph"`, `"mpl-id"`, `"msl-th"`, `"msc-2026"`). `["*"]` is reserved for internal keys.
 - `modules`: `string[]` — subset of `["data", "timeline", "live", "export", "replay", "producer"]`.
 - `limits`: `{ requests_per_day: int|null, release_delay_sec: int, attribution: string|null }`.
 - Region config (`known_regions[]`): `{ id, label, scope: "regional"|"international", live_exclusive_tenants: string[] }`.
@@ -45,8 +45,8 @@ Target buyers: league organizers, broadcast production, pro teams & coaches, con
 | `org_ph_league` | League Data Partner | `demo_ph_league` | mpl-ph (live-exclusive) | all six | none |
 | `org_ph_broadcast` | Broadcast Live | `demo_ph_producer` | mpl-ph (live-exclusive) | data, timeline, live, replay, producer | none |
 | `org_ph_data` | Regional Data | `demo_ph_data_only` | mpl-ph | data, timeline | 5,000/day |
-| `org_team_scout` | Team Scouting | `demo_team_scout` | mpl-th, msc-2026 | data, timeline, replay, export | 5,000/day |
-| `org_creator` | Creator | `demo_creator` | mpl-ph, mpl-th | data, timeline, producer | 200/day, 3600s delay, attribution |
+| `org_team_scout` | Team Scouting | `demo_team_scout` | msl-th, msc-2026 | data, timeline, replay, export | 5,000/day |
+| `org_creator` | Creator | `demo_creator` | mpl-ph, msl-th | data, timeline, producer | 500/day, 900s (15 min) delay, attribution |
 | `org_raw_feed` | Raw Feed | `demo_raw_feed` | all four (explicit) | timeline, export | 20,000/day, attribution |
 | `org_global_pro` | Global All-Access | `demo_global_full` | all four (explicit) | all six | none |
 | `bok_internal_admin` | Internal | `demo_internal_admin` | `*` | all six | none |
@@ -61,7 +61,7 @@ CREATE TABLE commercial_tenants (
   tier               TEXT NOT NULL,
   key_prefix         TEXT NOT NULL,            -- e.g. 'mpl_live_8f2a' (support display)
   key_hash           TEXT NOT NULL UNIQUE,     -- SHA-256 or Argon2 hash of bearer key
-  regions            TEXT[] NOT NULL,          -- explicit, e.g. ARRAY['mpl-th']
+  regions            TEXT[] NOT NULL,          -- explicit, e.g. ARRAY['msl-th']
   modules            TEXT[] NOT NULL,          -- e.g. ARRAY['timeline','live']
   requests_per_day   INTEGER,                  -- NULL = uncapped
   release_delay_sec  INTEGER NOT NULL DEFAULT 0,

@@ -57,7 +57,7 @@ async function main() {
   node toolkit/pull.js live-state --battle <id>
   node toolkit/pull.js export --battle <id> --format csv|json --out <file>      # module: export
 
-Region ids: mpl-ph, mpl-id, mpl-th, msc-2026, or "licensed" for every region on your licence.`);
+Region ids: mpl-ph, mpl-id, msl-th, msc-2026, or "licensed" for every region on your licence.`);
     process.exit(0);
   }
 

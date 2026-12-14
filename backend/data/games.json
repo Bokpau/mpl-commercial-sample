@@ -727,8 +727,8 @@
   },
   {
     "battle_id": "202604180601",
-    "region": "mpl-th",
-    "tournament": "MPL TH (sample)",
+    "region": "msl-th",
+    "tournament": "MSL Thailand (sample)",
     "match_id": "TH-W1-M1",
     "game_no": 1,
     "game_seq": 2026041800601,
@@ -855,8 +855,8 @@
   },
   {
     "battle_id": "202604180602",
-    "region": "mpl-th",
-    "tournament": "MPL TH (sample)",
+    "region": "msl-th",
+    "tournament": "MSL Thailand (sample)",
     "match_id": "TH-W1-M1",
     "game_no": 2,
     "game_seq": 2026041800602,

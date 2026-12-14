@@ -2,7 +2,7 @@
   "known_regions": [
     { "id": "mpl-ph", "label": "MPL PH S17", "scope": "regional", "live_exclusive_tenants": ["org_ph_league", "org_ph_broadcast"] },
     { "id": "mpl-id", "label": "MPL ID S17", "scope": "regional", "live_exclusive_tenants": [] },
-    { "id": "mpl-th", "label": "MPL TH (sample)", "scope": "regional", "live_exclusive_tenants": [] },
+    { "id": "msl-th", "label": "MSL Thailand (sample)", "scope": "regional", "live_exclusive_tenants": [] },
     { "id": "msc-2026", "label": "MSC 2026", "scope": "international", "live_exclusive_tenants": [] }
   ],
   "tenants": [
@@ -38,7 +38,7 @@
       "name": "Pro Team Analyst Room",
       "tier": "Team Scouting",
       "api_key": "demo_team_scout",
-      "regions": ["mpl-th", "msc-2026"],
+      "regions": ["msl-th", "msc-2026"],
       "modules": ["data", "timeline", "replay", "export"],
       "limits": { "requests_per_day": 5000, "release_delay_sec": 0, "attribution": null }
     },
@@ -47,16 +47,16 @@
       "name": "Stats Creator Channel",
       "tier": "Creator",
       "api_key": "demo_creator",
-      "regions": ["mpl-ph", "mpl-th"],
+      "regions": ["mpl-ph", "msl-th"],
       "modules": ["data", "timeline", "producer"],
-      "limits": { "requests_per_day": 200, "release_delay_sec": 3600, "attribution": "Data by BOK MLBB Stats" }
+      "limits": { "requests_per_day": 500, "release_delay_sec": 900, "attribution": "Data by BOK MLBB Stats" }
     },
     {
       "tenant_id": "org_raw_feed",
       "name": "Esports Data Co.",
       "tier": "Raw Feed",
       "api_key": "demo_raw_feed",
-      "regions": ["mpl-ph", "mpl-id", "mpl-th", "msc-2026"],
+      "regions": ["mpl-ph", "mpl-id", "msl-th", "msc-2026"],
       "modules": ["timeline", "export"],
       "limits": { "requests_per_day": 20000, "release_delay_sec": 0, "attribution": "Data by BOK MLBB Stats" }
     },
@@ -65,7 +65,7 @@
       "name": "Global Pro Org",
       "tier": "Global All-Access",
       "api_key": "demo_global_full",
-      "regions": ["mpl-ph", "mpl-id", "mpl-th", "msc-2026"],
+      "regions": ["mpl-ph", "mpl-id", "msl-th", "msc-2026"],
       "modules": ["data", "timeline", "live", "export", "replay", "producer"],
       "limits": { "requests_per_day": null, "release_delay_sec": 0, "attribution": null }
     },

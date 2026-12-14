@@ -9,10 +9,10 @@ Every paying organization gets **one tenant record** on the backend:
 ```json
 {
   "tenant_id": "org_th_league",
-  "name": "MPL TH League Office",
+  "name": "MSL Thailand League Office",
   "tier": "League Data Partner",
   "api_key": "<hashed in prod>",
-  "regions": ["mpl-th"],
+  "regions": ["msl-th"],
   "modules": ["data", "timeline", "live", "export", "replay", "producer"],
   "limits": { "requests_per_day": null, "release_delay_sec": 0, "attribution": null }
 }
@@ -32,7 +32,7 @@ Prices are deliberately left blank for BOK to set.
 | **League Data Partner** | League organizer | Their region (live-exclusive option) | Live + post-game + export | `data`, `timeline`, `live`, `export`, `replay`, `producer` | Per season, per region | _TBD_ |
 | **Broadcast Live** | Production company / broadcast desk | Per event or season | Live overlays + SSE feed, Replay Studio, Producer Pack | `data`, `timeline`, `live`, `replay`, `producer` | Per event day or per season, + match-day support | _TBD_ |
 | **Team Scouting** | Pro teams and coaches | Own region + international events | Post-game per-second data, Replay Studio, export | `data`, `timeline`, `replay`, `export` | Per team per season (seats) | _TBD_ |
-| **Creator** | YouTubers, TikTok, stats pages, media | Chosen regions | Post-game only, 1h delay, 200 req/day, attribution | `data`, `timeline`, `producer` | Monthly self-serve subscription | _TBD_ |
+| **Creator** | YouTubers, TikTok, stats pages, media | Chosen regions | Post-game only, 15 min delay, 500 req/day, attribution | `data`, `timeline`, `producer` | Monthly self-serve subscription | _TBD_ |
 | **Raw Feed** | Data companies, apps | Per region | Bulk export + API | `timeline`, `export`, attribution | Annual licence, redistribution terms in contract | _TBD_ |
 | **Regional Data** (entry) | Analysts, media | 1 region | Season tables + per-second metrics | `data`, `timeline` | Per season | _TBD_ |
 

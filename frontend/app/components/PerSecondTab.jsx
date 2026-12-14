@@ -63,7 +63,7 @@ export default function PerSecondTab({ apiGet, region, renderGateError }) {
               </button>
             ))}
             {list && !games.length && (
-              <span className="mono" style={{ color: 'var(--muted)' }}>No per-second games in {region}. Try MPL PH, MPL TH or MSC 2026.</span>
+              <span className="mono" style={{ color: 'var(--muted)' }}>No per-second games in {region}. Try MPL PH, MSL TH or MSC 2026.</span>
             )}
           </div>
         </div>

@@ -102,7 +102,7 @@
       "intl_code": "BKN TH",
       "name": "Bangkok Nagas (fictional)",
       "color": "#A855F7",
-      "region": "mpl-th",
+      "region": "msl-th",
       "aliases": [
         "BKN",
         "Bangkok Nagas",
@@ -116,7 +116,7 @@
       "intl_code": "LNP TH",
       "name": "Lanna Phoenix (fictional)",
       "color": "#F97316",
-      "region": "mpl-th",
+      "region": "msl-th",
       "aliases": [
         "LNP",
         "Lanna Phoenix",

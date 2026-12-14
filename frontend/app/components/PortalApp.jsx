@@ -21,7 +21,7 @@ const PROFILES = [
 const REGIONS = [
   { id: 'mpl-ph', label: 'MPL PH S17' },
   { id: 'mpl-id', label: 'MPL ID S17' },
-  { id: 'mpl-th', label: 'MPL TH (sample)' },
+  { id: 'msl-th', label: 'MSL Thailand (sample)' },
   { id: 'msc-2026', label: 'MSC 2026' },
   { id: 'licensed', label: 'All my regions' }
 ];
@@ -38,7 +38,7 @@ const TABS = [
 
 const MATCHUPS = {
   'mpl-ph': ['TLPH', 'ONIC'],
-  'mpl-th': ['BKN', 'LNP'],
+  'msl-th': ['BKN', 'LNP'],
   'msc-2026': ['TLPH', 'SRG'],
   'mpl-id': ['TLID', 'RRQ'],
   licensed: ['TLPH', 'ONIC']

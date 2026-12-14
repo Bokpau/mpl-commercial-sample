@@ -26,7 +26,7 @@ A news agency gathers the news once and sells it to TV stations, newspapers and 
 
 Every paying organization gets **one tenant record**:
 
-- **`regions`** — the exact regions they paid for (e.g. `["mpl-ph"]`, or `["mpl-th", "msc-2026"]`). A new region is never added for free.
+- **`regions`** — the exact regions they paid for (e.g. `["mpl-ph"]`, or `["msl-th", "msc-2026"]`). A new region is never added for free.
 - **`modules`** — any mix of:
   - `timeline` — per-second data + metrics (**in every package**)
   - `live` — live state, live stream, broadcast overlays
@@ -36,11 +36,11 @@ Every paying organization gets **one tenant record**:
   - `data` — season standings and player tables
 - **`limits`** — daily request cap, post-game delay, required credit line.
 
-Upgrading a buyer mid-season (e.g. Creator → Team Scouting, or adding MPL TH) is a change to their record. No code change, no redeploy, no second login.
+Upgrading a buyer mid-season (e.g. Creator → Team Scouting, or adding MSL TH) is a change to their record. No code change, no redeploy, no second login.
 
 Two protections are built in:
 - **Live exclusivity:** a league can hold sole live rights for its region (with its official broadcaster). Everyone else gets that region after the game.
-- **Release delay:** creator plans receive post-game data an hour after the game, so live value stays with the league and broadcaster.
+- **Release delay:** creator plans receive post-game data 15 minutes after the game, so live value stays with the league and broadcaster.
 
 ---
 

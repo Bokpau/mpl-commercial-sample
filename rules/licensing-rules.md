@@ -1,7 +1,7 @@
 # Licensing & Security Rules
 
 1. **Order of checks:** `Gate (API key or overlay token) -> Limit (daily cap) -> Module -> Validate (params) -> Scope (region) -> Release time (post-game) -> Compute -> Respond`. Never reorder. Implemented in `backend/lib/auth.js` (`requireTenant`) and `backend/index.js` (`loadGame`).
-2. **Reject, never repair:** If a buyer licensed for `["mpl-ph"]` requests `region=mpl-th`, return `403 REGION_NOT_LICENSED`. `region=all` is reserved for internal `"*"` keys; buyers use `region=licensed` (the union of their own regions, labelled as such). Never silently narrow a request.
+2. **Reject, never repair:** If a buyer licensed for `["mpl-ph"]` requests `region=msl-th`, return `403 REGION_NOT_LICENSED`. `region=all` is reserved for internal `"*"` keys; buyers use `region=licensed` (the union of their own regions, labelled as such). Never silently narrow a request.
 3. **Explicit regions:** Commercial licences list their regions. A new region is never added to an existing licence automatically; adding it is a sale (or a deliberate contract term).
 4. **No internal dumps:** Never return database rows, internal tables, the internal timeline format or tenant records. Raw per-second data leaves the backend **only** through the licensed `export` module (and `timeline`/`replay` windows), in the documented public schema `docs/timeline-schema-v1.md`.
 5. **Live exclusivity:** A region can list `live_exclusive_tenants` (the league and its official broadcaster). Everyone else gets `403 LIVE_EXCLUSIVE` on live routes for that region and receives the game post-game.

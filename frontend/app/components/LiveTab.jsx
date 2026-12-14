@@ -83,7 +83,7 @@ export default function LiveTab({ apiGet, apiPost, region, renderGateError }) {
                 {!g.live_allowed && ' (exclusive)'}
               </button>
             ))}
-            {list && !games.length && <span className="mono" style={{ color: 'var(--muted)' }}>No live game in {region}. Try MPL PH or MPL TH.</span>}
+            {list && !games.length && <span className="mono" style={{ color: 'var(--muted)' }}>No live game in {region}. Try MPL PH or MSL TH.</span>}
           </div>
         </div>
         <div className="panel-body">

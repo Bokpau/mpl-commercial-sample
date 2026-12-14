@@ -80,14 +80,14 @@ const GAMES = [
   { battle_id: '202604190101', region: 'mpl-ph', tournament: 'MPL PH S17', match_id: 'PH-W3-M1', game_no: 1, played_at: '2026-04-19T09:00:00Z', blue: 'team_tlph', red: 'team_onic_ph', winner: 'blue', story: 'stomp', duration: 842 },
   { battle_id: '202604190102', region: 'mpl-ph', tournament: 'MPL PH S17', match_id: 'PH-W3-M1', game_no: 2, played_at: '2026-04-19T09:40:00Z', blue: 'team_onic_ph', red: 'team_tlph', winner: 'blue', story: 'comeback', duration: 1124 },
   { battle_id: '202604190103', region: 'mpl-ph', tournament: 'MPL PH S17', match_id: 'PH-W3-M1', game_no: 3, played_at: '2026-04-19T10:30:00Z', blue: 'team_tlph', red: 'team_onic_ph', winner: 'blue', story: 'close', duration: 1036 },
-  // MPL TH (new region, fictional teams) — finished Bo3 (2-0)
-  { battle_id: '202604180601', region: 'mpl-th', tournament: 'MPL TH (sample)', match_id: 'TH-W1-M1', game_no: 1, played_at: '2026-04-18T11:00:00Z', blue: 'team_bkn', red: 'team_lnp', winner: 'blue', story: 'close', duration: 968 },
-  { battle_id: '202604180602', region: 'mpl-th', tournament: 'MPL TH (sample)', match_id: 'TH-W1-M1', game_no: 2, played_at: '2026-04-18T11:45:00Z', blue: 'team_lnp', red: 'team_bkn', winner: 'red', story: 'comeback', duration: 1088 },
+  // MSL TH (new region, fictional teams) — finished Bo3 (2-0)
+  { battle_id: '202604180601', region: 'msl-th', tournament: 'MSL Thailand (sample)', match_id: 'TH-W1-M1', game_no: 1, played_at: '2026-04-18T11:00:00Z', blue: 'team_bkn', red: 'team_lnp', winner: 'blue', story: 'close', duration: 968 },
+  { battle_id: '202604180602', region: 'msl-th', tournament: 'MSL Thailand (sample)', match_id: 'TH-W1-M1', game_no: 2, played_at: '2026-04-18T11:45:00Z', blue: 'team_lnp', red: 'team_bkn', winner: 'red', story: 'comeback', duration: 1088 },
   // MSC 2026 — game 2 of the existing TLPH vs SRG quarterfinal
   { battle_id: '202607180102', region: 'msc-2026', tournament: 'MSC 2026', match_id: 'MSC-QF-M1', game_no: 2, played_at: '2026-07-18T14:45:00Z', blue: 'team_srg', red: 'team_tlph', winner: 'blue', story: 'comeback', duration: 1152 },
   // Live-simulation games (looped by backend/lib/live.js; NOT in games.json box scores)
   { battle_id: '202604260101', region: 'mpl-ph', tournament: 'MPL PH S17 Playoffs', match_id: 'PH-PO-M1', game_no: 1, played_at: null, blue: 'team_onic_ph', red: 'team_tlph', winner: 'red', story: 'close', duration: 996, live_sim: true },
-  { battle_id: '202604250601', region: 'mpl-th', tournament: 'MPL TH (sample)', match_id: 'TH-W2-M1', game_no: 1, played_at: null, blue: 'team_lnp', red: 'team_bkn', winner: 'blue', story: 'stomp', duration: 878, live_sim: true }
+  { battle_id: '202604250601', region: 'msl-th', tournament: 'MSL Thailand (sample)', match_id: 'TH-W2-M1', game_no: 1, played_at: null, blue: 'team_lnp', red: 'team_bkn', winner: 'blue', story: 'stomp', duration: 878, live_sim: true }
 ];
 
 const HEROES = {
